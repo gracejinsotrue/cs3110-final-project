@@ -14,6 +14,67 @@
       }
     },
     {
+      "id": "sand_viper",
+      "name": "Sand Viper",
+      "max_hp": 38,
+      "gold": 8,
+      "behavior": {
+        "type": "random_choice",
+        "intents": [
+          { "label": "Bite: Attack 7", "actions": [{ "type": "attack", "amount": 7 }] },
+          { "label": "Venom Bite: Attack 3, Poison 3", "actions": [{ "type": "attack", "amount": 3 }, { "type": "inflict", "status": "poison", "amount": 3 }] },
+          { "label": "Coil: Defend 6", "actions": [{ "type": "defend", "amount": 6 }] }
+        ]
+      }
+    },
+    {
+      "id": "dune_guard",
+      "name": "Dune Guard",
+      "max_hp": 46,
+      "gold": 10,
+      "behavior": {
+        "type": "defend_below",
+        "pct": 40,
+        "defend": { "label": "Brace: Defend 12", "actions": [{ "type": "defend", "amount": 12 }] },
+        "normal": [
+          { "label": "Spear: Attack 8", "actions": [{ "type": "attack", "amount": 8 }] },
+          { "label": "Shield Bash: Defend 5, Attack 5", "actions": [{ "type": "defend", "amount": 5 }, { "type": "attack", "amount": 5 }] }
+        ]
+      }
+    },
+    {
+      "id": "mirage_wisp",
+      "name": "Mirage Wisp",
+      "max_hp": 28,
+      "gold": 8,
+      "behavior": {
+        "type": "cycle",
+        "intents": [
+          { "label": "Haze: Weak 2", "actions": [{ "type": "inflict", "status": "weak", "amount": 2 }] },
+          { "label": "Flare: Attack 10", "actions": [{ "type": "attack", "amount": 10 }] },
+          { "label": "Fade: Defend 8", "actions": [{ "type": "defend", "amount": 8 }] }
+        ]
+      }
+    },
+    {
+      "id": "oasis_warden",
+      "name": "Oasis Warden",
+      "max_hp": 75,
+      "gold": 25,
+      "behavior": {
+        "type": "phase_at",
+        "pct": 50,
+        "high": [
+          { "label": "Fortify: +2 Strength, Defend 8", "actions": [{ "type": "buff", "status": "strength", "amount": 2 }, { "type": "defend", "amount": 8 }] },
+          { "label": "Trident: Attack 10", "actions": [{ "type": "attack", "amount": 10 }] }
+        ],
+        "low": [
+          { "label": "Twin Strike: Attack 6, Attack 6", "actions": [{ "type": "attack", "amount": 6 }, { "type": "attack", "amount": 6 }] },
+          { "label": "Crushing Blow: Attack 14, Vulnerable 2", "actions": [{ "type": "attack", "amount": 14 }, { "type": "inflict", "status": "vulnerable", "amount": 2 }] }
+        ]
+      }
+    },
+    {
       "id": "camel_king",
       "name": "The Camel King",
       "max_hp": 120,

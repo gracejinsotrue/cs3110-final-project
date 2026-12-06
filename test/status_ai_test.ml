@@ -182,4 +182,100 @@ let boss_tests =
            str_eq "Spit: Attack 6, Poison 3" (label 59 1) );
        ]
 
-let () = run_test_tt_main ("status and enemy ai" >::: [ status_tests; ai_tests; boss_tests ])
+(* ---------- MS3 enemies, loaded from the real data/ ---------- *)
+
+let real_enemy id =
+  match Loader.load "../data" with
+  | Error errs -> assert_failure (String.concat "\n" errs)
+  | Ok c -> (
+      match List.find_opt (fun e -> e.enemy_id = id) c.content_enemies with
+      | Some e -> e
+      | None -> assert_failure (id ^ " is not in data/enemies.json"))
+
+(** Labels [def] shows on turns 0 to 3 at [hp] (full HP by default). *)
+let labels_0_to_3 ?hp ?(rng = rng ()) def =
+  let hp = Option.value hp ~default:def.enemy_max_hp in
+  List.map
+    (fun t ->
+      (Enemy_ai.next_intent rng def (view ~hp ~max_hp:def.enemy_max_hp t))
+        .intent_label)
+    [ 0; 1; 2; 3 ]
+
+let label_at ~hp def t =
+  (Enemy_ai.next_intent (rng ()) def (view ~hp ~max_hp:def.enemy_max_hp t))
+    .intent_label
+
+let strs_eq = assert_equal ~printer:(String.concat " | ")
+
+let viper_labels =
+  [ "Bite: Attack 7"; "Venom Bite: Attack 3, Poison 3"; "Coil: Defend 6" ]
+
+let ms3_enemy_tests =
+  "MS3 enemies"
+  >::: [
+         ( "all six MS3 enemy IDs are in data" >:: fun _ ->
+           List.iter
+             (fun id -> ignore (real_enemy id))
+             [ "training_slime"; "sand_viper"; "dune_guard"; "mirage_wisp";
+               "oasis_warden"; "camel_king" ] );
+         ( "sand_viper: turns 0-3 are each one of its three intents" >:: fun _ ->
+           List.iter
+             (fun l -> assert_bool ("unexpected " ^ l) (List.mem l viper_labels))
+             (labels_0_to_3 (real_enemy "sand_viper")) );
+         ( "sand_viper: the same seed gives the same 20 intents" >:: fun _ ->
+           let viper = real_enemy "sand_viper" in
+           let twenty () =
+             let r = rng () in
+             List.init 20 (fun t -> (Enemy_ai.next_intent r viper (view t)).intent_label)
+           in
+           strs_eq (twenty ()) (twenty ()) );
+         ( "sand_viper: all 3 intents appear within 100 turns" >:: fun _ ->
+           let viper = real_enemy "sand_viper" in
+           let r = rng () in
+           let seen =
+             List.init 100 (fun t ->
+                 (Enemy_ai.next_intent r viper (view ~hp:38 ~max_hp:38 t)).intent_label)
+           in
+           List.iter
+             (fun l -> assert_bool ("never chose " ^ l) (List.mem l seen))
+             viper_labels );
+         ( "dune_guard: turns 0-3 at full HP" >:: fun _ ->
+           strs_eq
+             [ "Spear: Attack 8"; "Shield Bash: Defend 5, Attack 5";
+               "Spear: Attack 8"; "Shield Bash: Defend 5, Attack 5" ]
+             (labels_0_to_3 (real_enemy "dune_guard")) );
+         ( "dune_guard: defends at 18/46 HP, not at 19/46" >:: fun _ ->
+           (* 18/46 = 39.1% < 40%; 19/46 = 41.3% *)
+           let g = real_enemy "dune_guard" in
+           str_eq "Brace: Defend 12" (label_at ~hp:18 g 0);
+           str_eq "Brace: Defend 12" (label_at ~hp:18 g 1);
+           str_eq "Spear: Attack 8" (label_at ~hp:19 g 0);
+           str_eq "Shield Bash: Defend 5, Attack 5" (label_at ~hp:19 g 1) );
+         ( "mirage_wisp: turns 0-3 cycle and wrap" >:: fun _ ->
+           strs_eq
+             [ "Haze: Weak 2"; "Flare: Attack 10"; "Fade: Defend 8"; "Haze: Weak 2" ]
+             (labels_0_to_3 (real_enemy "mirage_wisp")) );
+         ( "oasis_warden: turns 0-3 at full HP" >:: fun _ ->
+           strs_eq
+             [ "Fortify: +2 Strength, Defend 8"; "Trident: Attack 10";
+               "Fortify: +2 Strength, Defend 8"; "Trident: Attack 10" ]
+             (labels_0_to_3 (real_enemy "oasis_warden")) );
+         ( "oasis_warden: turns 0-3 below half HP" >:: fun _ ->
+           strs_eq
+             [ "Twin Strike: Attack 6, Attack 6"; "Crushing Blow: Attack 14, Vulnerable 2";
+               "Twin Strike: Attack 6, Attack 6"; "Crushing Blow: Attack 14, Vulnerable 2" ]
+             (labels_0_to_3 ~hp:30 (real_enemy "oasis_warden")) );
+         ( "oasis_warden: low pattern at 37/75 HP, not at 38/75" >:: fun _ ->
+           (* 37/75 = 49.3% < 50%; 38/75 = 50.7% *)
+           let w = real_enemy "oasis_warden" in
+           str_eq "Twin Strike: Attack 6, Attack 6" (label_at ~hp:37 w 0);
+           str_eq "Fortify: +2 Strength, Defend 8" (label_at ~hp:38 w 0) );
+         ( "every enemy in data attacks and passes Validate with no warnings" >:: fun _ ->
+           let c = Result.get_ok (Loader.load "../data") in
+           assert_equal (Ok ()) (Validate.content c);
+           assert_equal ~printer:(String.concat "\n") [] (Validate.warnings c) );
+       ]
+
+let () =
+  run_test_tt_main
+    ("status and enemy ai" >::: [ status_tests; ai_tests; boss_tests; ms3_enemy_tests ])
