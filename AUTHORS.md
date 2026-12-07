@@ -124,6 +124,7 @@ Crit). All other card and enemy names, values and text are our own.
 ## Grace Jin (gsj33)
 
 **Area:** UI, input and integration (primary owner); the dune build and merging.
+Backup owner for content, loading and validation (Carter).
 
 **Files:** `lib/ui.ml`, `lib/ui.mli`, `bin/main.ml`, `bin/dune`,
 `test/ui_test.ml`, the `ui_test` stanza in `test/dune`, and the run
@@ -141,6 +142,66 @@ acknowledgement comment at the top of each file.
   missing data folder.
 
 **Other sources:** none.
+
+**MS3:**
+- **Area:** the game loop, autosave and `load` (primary owner); backup owner
+  for content, loading and validation (Carter); merging PRs.
+- **Files:** the new `lib/game.ml`, `lib/game.mli` and `test/game_test.ml`
+  (with its stanza in `test/dune`); `bin/main.ml`, `lib/ui.ml`, `lib/ui.mli`
+  and `test/ui_test.ml`; the AI acknowledgement comments at the top of all
+  seven files. PRs [fill in the numbers]: G1 moves the game logic from
+  `bin/main.ml` into `Game`, G2 checks every enemy in `Map.enemy_ids` at
+  startup, G3 adds autosave and `load <file>`, G4 adds the smoke tests, and
+  G6 is this entry.
+- **AI assistance:** Claude Code (Anthropic) wrote the code and tests above
+  from the team's MS3 plan. It also wrote the PR descriptions, this entry and
+  drafts of my report sections. It wrote two throwaway scripts that are not
+  committed. One replays recorded games on two builds and compares the
+  output. The other plants bugs in `lib/game.ml` one at a time. Several Claude
+  Code agents reviewed the changes, which led to more tests and clearer `load`
+  messages.
+- **Review and checks:**
+  - **Code review:** **not done yet**. [Fill in: that I read `game.ml`,
+    `game.mli` and `game_test.ml`, and anything I changed or questioned.]
+  - **`dune build` and `dune test --force`:** on cs3110-2026fa (Yojson
+    3.0.0), the build shows no warnings and all 303 tests pass. That includes
+    63 in `game_test` and 56 in `ui_test`.
+  - **G1 changed no behavior (run by Claude Code):** Claude Code recorded 24
+    seeded games, including `new 7` to a win and to a loss. They print the
+    same text on master and after the move, byte for byte, and so does the
+    missing-data-folder error. After G3, the same games differ only in the
+    title's autosave line, the `load` help line and the `load` reply. None
+    leaves a save file behind.
+  - **Planted bugs (run by Claude Code):**
+    - With the old seed-0 enemy check put back, 2 of the 6 enemy tests fail.
+      `dune_guard` and `sand_viper` are not on the seed-0 map.
+    - Claude Code planted 24 bugs in `lib/game.ml`, one at a time, and each
+      made at least one test fail. Examples: never deleting the save, saving
+      the run from before the step, accepting `load` mid-fight, and giving
+      every fight the same random stream.
+    - Eight bugs got past the tests when first planted. Four came from the
+      first review: three new tests and one extended test catch them now.
+      Four came from a second review before the PRs (a failed delete warning
+      twice, a loaded run not being autosaved, and two ways of garbling the
+      `load` error): three extended tests catch them now.
+  - **Coverage (bisect_ppx):** 93.2% of `lib/game.ml` (204 of 219 points),
+    and 93.0% of the whole project. Of the 15 points no test reaches, 13
+    handle errors that `Game` rules out earlier, such as `Run.enter_node`
+    rejecting a node that `Run.available_nodes` listed. The other 2 need a
+    hand-edited save that ends on the boss.
+  - **Manual runs:** **not done yet**. [Fill in after 16:00: the two recorded
+    runs (a win and a loss), the file they are in, and anything that looked
+    wrong.]
+  - **Backup learning:** G2 changed how `Game` calls Carter's `Validate`. Its
+    tests rebuild `data/` without one enemy and check `Validate`'s exact
+    message. I merged Carter's PR #26. **Not done yet:** [Fill in: what I
+    checked in PR #26 before merging it, and how I would add a card or enemy
+    if Carter were away.]
+  - **Merging:** Carter merged #22 to #25, #27 and #28 while my branches were
+    in progress, and I merged #26. **Not done yet:** [Fill in: the PRs I
+    merged after that, each after `dune build` and `dune test` on
+    cs3110-2026fa.]
+- **Other sources:** the team's MS3 decisions; no external sources.
 
 ## Kiyam Merali (km942)
 

@@ -1,4 +1,5 @@
-(* Drafted with AI assistance (Claude Code); the PR says how it was checked. *)
+(* Written with AI assistance (Claude Code); reviewed and tested by Grace Jin.
+   See AUTHORS.md. *)
 
 (* The terminal front end: argument parsing, the read-parse-print loop and the
    startup error. Everything the game does lives in [Game], so tests can call
