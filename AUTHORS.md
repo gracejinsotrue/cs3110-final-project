@@ -182,3 +182,30 @@ Combat test and the PR #8 description.
   long a Vulnerable that the player puts on an enemy lasts.
 
 **Other sources:** none.
+
+**MS3:**
+- **Files:** four new enemies in `data/enemies.json` (`sand_viper`,
+  `dune_guard`, `mirage_wisp` and the elite `oasis_warden`), so every behavior
+  type now appears in real content; 11 new tests in `test/status_ai_test.ml`
+  (46 in all); one row per new enemy in the README's behavior table (PR #23).
+  AI acknowledgement comments at the top of my five files (PR #24).
+- **AI assistance:** Claude Code wrote the enemy JSON from the team's starting
+  design, the 11 tests, the README rows, the acknowledgement comments and the
+  PR text.
+- **Review and checks:**
+  - I checked each enemy against the design in the MS3 plan. One change: the
+    elite's Crushing Blow inflicts Vulnerable 2, not 1. The player's statuses
+    tick at the end of their turn, so Vulnerable 1 from an enemy would expire
+    before any enemy attacked and do nothing.
+  - The expected test values come from the design and the `Enemy_ai` rules,
+    not from running the code: for example 18/46 HP is 39.1% (defends) and
+    19/46 is 41.3% (does not); 37/75 HP is below 50% and 38/75 is not.
+  - `dune test`: all suites pass, and a test checks that the real `data/`
+    passes `Validate` with no warnings.
+  - Balance pass with Nick's full-run simulation: **not done yet**.
+    [Fill in Monday: win rate and average HP over 200 seeds, my two manual
+    runs, and any HP/damage numbers I changed and why.]
+  - Review of Nick's full-run simulation PR as his backup: **not done yet**.
+    [Fill in Monday: the PR number, and whether it follows the turn order in
+    `sigs.ml` and only plays legal commands.]
+- **Other sources:** none.
