@@ -147,6 +147,31 @@ and ran their test suite.
 **Other sources:** Team plan, README, shared type contract, and MS1Report.pdf;
 no external sources.
 
+**MS3:**
+- **Files:** generated five-row routes and map validation in `lib/map.ml(i)`;
+  seeded map creation in `lib/run.ml`; JSON save/load in `lib/save.ml(i)`;
+  `test/run_test.ml`, `test/save_test.ml`, their stanzas in `test/dune`, and
+  `slay_save.json` in `.gitignore`.
+- **AI assistance:** OpenAI Codex assisted with the map generator and
+  validator, save format and parser, tests, acknowledgement comments and this
+  section.
+- **Review and checks:**
+  - **Code review:** I personally reviewed the MS3 code and tests.
+  - **Manual test:** I manually tested the terminal game.
+  - **`dune build` and `dune test --force`:** build passed; all 236 tests
+    passed on the Yojson 3.0.0 switch.
+  - **Map and save tests:** map tests cover deterministic and varying seeds,
+    1,000 generated maps, invalid layouts, reachable paths, rest healing and
+    enemy IDs. Save tests cover fresh, mid-run and reward round trips;
+    malformed fields, IDs, maps, HP and phases; and file read/write.
+  - **Save/Main integration:** **not done yet**. The Save API is tested at the
+    module level; app-level autosave and load remain Grace's integration work.
+  - **Backup learning:** The MS2 entry describes how I learned Carter's
+    Loader/Validate area. For MS3, Grace's new game loop can use `Save.mli` and
+    `Map.enemy_ids`; integration in her files remains her work.
+- **Other sources:** MS3 team decisions pasted in the project thread; no
+  external sources.
+
 ## Yuan Gao (yg626)
 
 **Area:** Status rules and enemy AI (primary owner); backup owner for the

@@ -1,7 +1,10 @@
+(* Written with AI assistance (OpenAI Codex); reviewed and tested by Kiyam. See AUTHORS.md. *)
+
 open Types
 
 let new_run ~seed =
-  { run_seed = seed; run_map = Map.ms2_map; run_current_node = None;
+  let map_rng = Random.State.make [| seed |] in
+  { run_seed = seed; run_map = Map.generate map_rng; run_current_node = None;
     run_visited = []; run_deck = List.init 5 (fun _ -> "strike") @
       List.init 4 (fun _ -> "defend") @ [ "bash" ]; run_hp = 80;
     run_max_hp = 80; run_gold = 0; run_next_encounter = 0; run_phase = On_map }

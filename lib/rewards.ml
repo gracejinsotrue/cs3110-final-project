@@ -1,3 +1,5 @@
+(* Written with AI assistance (OpenAI Codex); reviewed and tested by Kiyam. See AUTHORS.md. *)
+
 let generate rng (pool : Types.card_def list) =
   let rec choose pool remaining picked =
     if remaining = 0 || pool = [] then List.rev picked

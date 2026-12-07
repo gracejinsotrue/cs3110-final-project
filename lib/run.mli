@@ -1,3 +1,5 @@
+(* Written with AI assistance (OpenAI Codex); reviewed and tested by Kiyam. See AUTHORS.md. *)
+
 val new_run : seed:int -> Types.run_state
 val available_nodes : Types.run_state -> Types.map_node list
 val enter_node : Types.run_state -> int -> (Types.run_state, string) result

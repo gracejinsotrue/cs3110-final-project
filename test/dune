@@ -8,7 +8,13 @@
 
 (test
  (name run_test)
- (libraries slay ounit2))
+ (libraries slay ounit2)
+ (deps (source_tree ../data)))
+
+(test
+ (name save_test)
+ (libraries slay ounit2 yojson)
+ (deps (source_tree ../data)))
 
 (test
  (name status_ai_test)
