@@ -174,18 +174,12 @@ let step c state cmd =
   | At_reward r, Choose n -> choose_reward c r n
   | _, cmd -> (state, Ui.not_available (screen state) cmd)
 
-let node_enemy n =
-  match n.node_kind with
-  | Fight id | Elite id | Boss id -> Some id
-  | Rest -> None
-
+(* [Map.enemy_ids] lists every enemy any seed's map can place, so a missing
+   enemy stops the game at startup instead of partway through a run. *)
 let load_content dir =
   let ( let* ) = Result.bind in
   let* c = Loader.load dir in
   let* () = Validate.content c in
-  let starter = Run.new_run ~seed:0 in
-  let* () = Validate.card_ids_known c starter.run_deck in
-  let* () =
-    Validate.enemy_ids_known c (List.filter_map node_enemy starter.run_map)
-  in
+  let* () = Validate.card_ids_known c (Run.new_run ~seed:0).run_deck in
+  let* () = Validate.enemy_ids_known c Map.enemy_ids in
   Ok c

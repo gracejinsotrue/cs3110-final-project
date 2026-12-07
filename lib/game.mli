@@ -4,7 +4,7 @@
 (** The game's logic: which screen the player is on and what each command
     does there.
 
-    [Game] connects Loader, Validate, Run, Combat, Rewards and Ui. The
+    [Game] connects Loader, Validate, Map, Run, Combat, Rewards and Ui. The
     executable in [bin/main.ml] only reads a line, parses it with [Ui.parse],
     passes the command to {!step} and prints the text that comes back, so
     tests can play a whole run by calling {!step} directly. *)
@@ -33,5 +33,6 @@ val step : Types.content -> state -> Types.command -> state * string
 val load_content : string -> (Types.content, string list) result
 (** [load_content dir] loads [dir/cards.json] and [dir/enemies.json] and
     checks them with [Validate.content]. It also checks that the starter deck
-    names only loaded cards and that the seed-0 map names only loaded
-    enemies. [Error msgs] lists every problem found. *)
+    names only loaded cards and that every enemy in [Map.enemy_ids] (every
+    enemy a generated map can place) is loaded. [Error msgs] lists the
+    problems found. *)

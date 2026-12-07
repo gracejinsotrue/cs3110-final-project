@@ -29,3 +29,9 @@
 (test
  (name ui_test)
  (libraries slay ounit2))
+
+(test
+ (name game_test)
+ (libraries slay ounit2 yojson)
+ (deps
+  (source_tree ../data)))
