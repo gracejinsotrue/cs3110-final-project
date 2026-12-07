@@ -1,3 +1,6 @@
+(* Written with AI assistance (Claude Code); reviewed and tested by Grace Jin.
+   See AUTHORS.md. *)
+
 (** Text in and text out for the terminal game.
 
     [Ui] turns a typed line into a [Types.command] and turns game values into
@@ -6,9 +9,7 @@
     directly.
 
     Every number shown to the player (hand cards, enemies, map choices, reward
-    choices) is 1-based and is exactly the number the player types back.
-
-    Written with AI assistance (Claude Code); see the PR description. *)
+    choices) is 1-based and is exactly the number the player types back. *)
 
 (** Which screen the player is on. [Main] uses it to pick the help text and to
     decide which commands are legal. *)

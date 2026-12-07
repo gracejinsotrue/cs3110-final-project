@@ -1,4 +1,5 @@
-(* Drafted with AI assistance (Claude Code); the PR says how it was checked. *)
+(* Written with AI assistance (Claude Code); reviewed and tested by Grace Jin.
+   See AUTHORS.md. *)
 
 (** Tests for [Ui]: command parsing and the text of each screen. Rendering tests
     build views by hand and check for the pieces a player relies on (numbers,

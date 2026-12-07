@@ -1,4 +1,5 @@
-(* Drafted with AI assistance (Claude Code); the PR says how it was checked. *)
+(* Written with AI assistance (Claude Code); reviewed and tested by Grace Jin.
+   See AUTHORS.md. *)
 
 open Types
 module Battle = Combat.Make (Status) (Enemy_ai)
