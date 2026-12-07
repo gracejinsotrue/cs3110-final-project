@@ -58,11 +58,11 @@ draft before approving the freeze.
 - **Area:** the full-run simulation test, the test plan, coverage, and the
   report and submission; backup owner for Status and enemy AI (Yuan).
 - **Files:** the new `test/full_run_test.ml` and its stanza in `test/dune`
-  (N1), with the team's test plan in the comment at its top (N3); the
-  `bisect_ppx` instrumentation line in `lib/dune` and the coverage files in
-  `.gitignore` (N2); the AI acknowledgement comments at the top of
-  `lib/types.ml` and `lib/sigs.ml` (N4); the TeamContract wording in PR #22.
-  PRs: [fill in the numbers].
+  (N1), with the team's test plan in the comment at its top (N3), PR #35;
+  the `bisect_ppx` instrumentation line in `lib/dune` and the coverage files
+  in `.gitignore` (N2), PR #36; the AI acknowledgement comments at the top of
+  `lib/types.ml` and `lib/sigs.ml` (N4) and this entry, PR #37; the
+  TeamContract wording in PR #22.
 - **AI assistance:** Claude Code (Anthropic) wrote the simulation test, the
   test plan, the coverage setup, the acknowledgement comments and this entry
   from the team's MS3 plan. It also wrote a throwaway script that plants bugs
