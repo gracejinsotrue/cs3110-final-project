@@ -180,28 +180,47 @@ let fight_move (v : combat_view) =
   | Some (n, d) -> Play (n, if needs_target d then target else None)
   | None -> End_turn
 
-(* The policy the tests play by: the first map choice, the first reward, and
-   in a fight [fight_move]. *)
-let next_move st =
+(* Which map choice the policy takes: the first, as the smoke test asks, or
+   the last, which also reaches the elite. Rewards are always the first. *)
+type pick =
+  | First
+  | Last
+
+let next_move pick st =
   match (Game.screen st, Game.fight st) with
   | Ui.Combat, Some v -> Some (fight_move v)
-  | (Ui.Map | Ui.Reward), _ -> Some (Choose 1)
+  | Ui.Map, _ -> (
+      match pick with
+      | First -> Some (Choose 1)
+      | Last -> Some (Choose (List.length (Run.available_nodes (run_of st)))))
+  | Ui.Reward, _ -> Some (Choose 1)
   | _ -> None
 
 let max_steps = 5000
 
 (* [play_until stop save st] follows the policy from [st] until [stop] holds.
    It fails if the game rejects a move (the state does not change), if the
-   policy has no move, or after [max_steps] moves. *)
-let play_until stop save st =
+   policy has no move (the run ended first), or after [max_steps] moves. *)
+let play_until ?(pick = First) stop save st =
   let rec go n st =
     if stop st then st
     else if n = max_steps then
       assert_failure (Printf.sprintf "no result after %d moves" max_steps)
     else
-      match next_move st with
+      match next_move pick st with
       | None ->
-          assert_failure ("no move on the " ^ show_screen (Game.screen st))
+          let details =
+            match Game.run st with
+            | Some r ->
+                Printf.sprintf " (seed %d, HP %d, nodes visited: %d)"
+                  r.run_seed r.run_hp
+                  (List.length r.run_visited)
+            | None -> ""
+          in
+          assert_failure
+            (Printf.sprintf "the run reached the %s screen%s before the target"
+               (show_screen (Game.screen st))
+               details)
       | Some cmd ->
           let st', text = step save st cmd in
           if st' = st then
@@ -473,5 +492,260 @@ let save_tests =
            assert_contains Ui.title ("load " ^ Game.save_file) );
        ]
 
+(* ---------- Smoke tests ---------- *)
+
+let parse line =
+  match Ui.parse line with
+  | Ok cmd -> cmd
+  | Error e -> assert_failure (Printf.sprintf "%S did not parse: %s" line e)
+
+(* [refuses save st lines] types commands that are not legal on [st]'s
+   screen: the state must stay the same and the text must be the standard
+   refusal, so a command accepted by mistake fails even if it then fails for
+   another reason. *)
+let refuses save st lines =
+  List.iter
+    (fun line ->
+      let cmd = parse line in
+      let st', text = step save st cmd in
+      assert_bool (line ^ " changed the state") (st' = st);
+      assert_equal ~printer:Fun.id
+        (Ui.not_available (Game.screen st) cmd)
+        text)
+    lines
+
+(* [rejects save st cases] types commands that are legal here but invalid:
+   the state must stay the same and the text must be the expected message, or
+   any explanation at all when [expected] is [None] (Combat's own errors,
+   checked in combat_test). *)
+let rejects save st cases =
+  List.iter
+    (fun (line, expected) ->
+      let st', text = step save st (parse line) in
+      assert_bool (line ^ " changed the state") (st' = st);
+      match expected with
+      | Some msg -> assert_equal ~printer:Fun.id msg text
+      | None ->
+          assert_bool (line ^ " gave no message") (String.trim text <> ""))
+    cases
+
+let find_card id =
+  match List.find_opt (fun d -> d.card_id = id) (content ()).content_cards with
+  | Some d -> d
+  | None -> assert_failure ("unknown card " ^ id)
+
+let hand st =
+  match Game.fight st with
+  | Some v -> List.map (fun (n, d) -> (n, d.card_id)) v.cv_hand
+  | None -> assert_failure "expected a fight"
+
+let show_hand h =
+  String.concat ", " (List.map (fun (n, id) -> Printf.sprintf "%d. %s" n id) h)
+
+(* Seeds 1 to 30 alternate between the first and the last map choice. *)
+let pick_for seed = if seed mod 2 = 0 then Last else First
+
+let play_seed save seed =
+  play_until ~pick:(pick_for seed) (on Ui.Game_over) save
+    (steps save Game.initial [ New (Some seed) ])
+
+let fought_elite r =
+  List.exists
+    (fun n ->
+      List.mem n.node_id r.run_visited
+      && match n.node_kind with Elite _ -> true | _ -> false)
+    r.run_map
+
+let no_choice n range =
+  Some (Printf.sprintf "There is no choice %d; choose from %s." n range)
+
+let no_reward n range =
+  Some (Printf.sprintf "There is no reward %d; choose from %s." n range)
+
+(* Plays seed 7 from the title to the game-over screen, typing invalid
+   commands on every screen. [other] gets a different run, so a load accepted
+   by mistake would change the state. *)
+let check_invalid_commands save other =
+  assert_equal (Ok ()) (Save.write other (Run.new_run ~seed:3));
+  let missing = save ^ ".missing" in
+  let load_missing =
+    let msg = "Could not load " ^ missing ^ ": file not found." in
+    ("load " ^ missing, Some msg)
+  in
+  refuses save Game.initial [ "choose 1"; "play 1"; "end"; "deck" ];
+  rejects save Game.initial [ load_missing ];
+  let map = steps save Game.initial [ New (Some 7) ] in
+  (* Row 1 always holds two fights. *)
+  rejects save map
+    [ ("choose 0", no_choice 0 "1 to 2"); ("choose 3", no_choice 3 "1 to 2") ];
+  refuses save map [ "end"; "play 99"; "new"; "load " ^ other ];
+  let fight = steps save map [ Choose 1 ] in
+  assert_screen Ui.Combat fight;
+  let v = Option.get (Game.fight fight) in
+  let targeted, untargeted =
+    List.partition (fun (_, d) -> needs_target d) v.cv_hand
+  in
+  assert_bool "the opening hand lacks one kind of card"
+    (targeted <> [] && untargeted <> []);
+  let each fmt cards =
+    List.map (fun (n, _) -> (Printf.sprintf fmt n, None)) cards
+  in
+  rejects save fight
+    ([ ("play 99", None); ("play 0", None) ]
+    @ each "play %d 99" targeted
+    @ each "play %d" targeted
+    @ each "play %d 1" untargeted);
+  refuses save fight [ "choose 1"; "new 3"; "load " ^ other ];
+  let reward = play_until (on Ui.Reward) save fight in
+  (* Every reward offers three cards. *)
+  rejects save reward
+    [ ("choose 0", no_reward 0 "1 to 3"); ("choose 4", no_reward 4 "1 to 3") ];
+  refuses save reward [ "end"; "play 1"; "new 3"; "load " ^ other ];
+  (* After the rest, the boss is the only way on. *)
+  let rest = play_until rested save reward in
+  rejects save rest [ ("choose 2", no_choice 2 "1") ];
+  let over, _ = lose save (steps save rest [ Choose 1 ]) in
+  refuses save over [ "choose 1"; "play 1"; "end"; "deck" ];
+  rejects save over [ load_missing ]
+
+let seed_tests =
+  "seeds 1 to 30"
+  >::: List.init 30 (fun i ->
+           let seed = i + 1 in
+           Printf.sprintf "seed %d plays to a win or a loss (%s map choice)"
+             seed
+             (if pick_for seed = First then "first" else "last")
+           >:: fun _ ->
+           with_save_file (fun save ->
+               let r = run_of (play_seed save seed) in
+               assert_bool "the run ended without a win or a loss"
+                 (Run.is_terminal r);
+               assert_bool "the save outlived the run"
+                 (not (Sys.file_exists save))))
+
+let smoke_tests =
+  "smoke"
+  >::: [
+         ( "new 7 plays to a win or a loss, taking the first choice each time"
+         >:: fun _ ->
+           with_save_file (fun save ->
+               let st =
+                 play_until (on Ui.Game_over) save
+                   (steps save Game.initial [ New (Some 7) ])
+               in
+               assert_bool "the run ended without a win or a loss"
+                 (Run.is_terminal (run_of st));
+               assert_bool "the save outlived the run"
+                 (not (Sys.file_exists save))) );
+         ( "seeds 1 to 30 include a win, a loss and an elite fight" >:: fun _ ->
+           (* So that both ways of deleting the save, and the elite, stay
+              covered if the balance changes. *)
+           with_save_file (fun save ->
+               let runs =
+                 List.init 30 (fun i -> run_of (play_seed save (i + 1)))
+               in
+               let ended phase =
+                 List.exists (fun r -> r.run_phase = phase) runs
+               in
+               assert_bool "no run was won" (ended Won);
+               assert_bool "no run was lost" (ended Lost);
+               assert_bool "no run fought the elite"
+                 (List.exists fought_elite runs)) );
+         ( "invalid commands leave the state unchanged on every screen"
+         >:: fun _ ->
+           with_save_file (fun save ->
+               with_save_file (fun other -> check_invalid_commands save other))
+         );
+         ( "help and deck show the right text on each screen" >:: fun _ ->
+           with_save_file (fun save ->
+               let map = steps save Game.initial [ New (Some 7) ] in
+               let fight = steps save map [ Choose 1 ] in
+               let reward = play_until (on Ui.Reward) save fight in
+               let over, _ =
+                 lose save (steps save reward [ Choose 1; Choose 1 ])
+               in
+               List.iter
+                 (fun st ->
+                   let st', text = step save st Help in
+                   assert_bool "help changed the state" (st' = st);
+                   assert_equal ~printer:Fun.id (Ui.help (Game.screen st)) text)
+                 [ Game.initial; map; fight; reward; over ];
+               List.iter
+                 (fun st ->
+                   let st', text = step save st Show_deck in
+                   assert_bool "deck changed the state" (st' = st);
+                   assert_equal ~printer:Fun.id
+                     (Ui.render_deck (List.map find_card (run_of st).run_deck))
+                     text)
+                 [ map; reward ];
+               (* At the start of a fight every card of the run deck is in it;
+                  deck lists them sorted by name to hide the draw order. *)
+               let by_name =
+                 List.stable_sort
+                   (fun a b -> compare a.card_name b.card_name)
+                   (List.map find_card (run_of fight).run_deck)
+               in
+               assert_equal ~printer:Fun.id (Ui.render_deck by_name)
+                 (snd (step save fight Show_deck))) );
+         ( "choosing a reward adds that card" >:: fun _ ->
+           with_save_file (fun save ->
+               let reward =
+                 play_until (on Ui.Reward) save
+                   (steps save Game.initial [ New (Some 7); Choose 1 ])
+               in
+               let second = List.nth (offer reward) 1 in
+               let st, text = step save reward (Choose 2) in
+               assert_contains text
+                 ((find_card second).card_name ^ " was added to your deck.");
+               assert_equal ~printer:(String.concat ", ")
+                 ((run_of reward).run_deck @ [ second ])
+                 (run_of st).run_deck) );
+         ( "a reloaded reward offers the same cards and the same next fight"
+         >:: fun _ ->
+           with_save_file (fun save ->
+               let reward =
+                 play_until (on Ui.Reward) save
+                   (steps save Game.initial [ New (Some 7); Choose 1 ])
+               in
+               let loaded, text = step save Game.initial (Load save) in
+               assert_screen Ui.Reward loaded;
+               assert_run (run_of reward) (run_of loaded);
+               assert_contains text
+                 (Ui.render_rewards (List.map find_card (offer reward)));
+               let next_fight st =
+                 play_until (on Ui.Combat) save (steps save st [ Choose 1 ])
+               in
+               let without_reload = next_fight reward in
+               let with_reload = next_fight loaded in
+               assert_equal ~printer:show_hand (hand without_reload)
+                 (hand with_reload);
+               assert_equal
+                 (Game.fight without_reload)
+                 (Game.fight with_reload);
+               assert_run (run_of without_reload) (run_of with_reload)) );
+         ( "each fight's reward comes from its own random stream" >:: fun _ ->
+           (* With one stream for every node, a run would be offered the same
+              cards after every fight. *)
+           with_save_file (fun save ->
+               (* A seed whose run ends before its second reward does not
+                  count; the next seed is tried instead. *)
+               let reward_or_end st = on Ui.Reward st || on Ui.Game_over st in
+               let first_two seed =
+                 let r1 =
+                   play_until reward_or_end save
+                     (steps save Game.initial [ New (Some seed) ])
+                 in
+                 on Ui.Reward r1
+                 &&
+                 let r2 =
+                   play_until reward_or_end save (steps save r1 [ Choose 1 ])
+                 in
+                 on Ui.Reward r2 && offer r1 <> offer r2
+               in
+               assert_bool "every run was offered the same cards twice"
+                 (List.exists first_two (List.init 10 (fun i -> i + 1)))) );
+       ]
+
 let () =
-  run_test_tt_main ("game" >::: [ load_content_tests; save_tests ])
+  run_test_tt_main
+    ("game" >::: [ load_content_tests; save_tests; seed_tests; smoke_tests ])
