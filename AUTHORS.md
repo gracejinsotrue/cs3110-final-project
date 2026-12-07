@@ -72,7 +72,7 @@ files above from the team plan:
 - Validate's errors, balance warnings and ID checks;
 - the content tests and the bad-input fixtures.
 
-In PR #13 I also wrote:
+In PR #13 I wrote:
 - the Yojson 3 build fix in `lib/loader.ml`;
 - the reward-offer tests;
 - the README decisions section.
@@ -95,27 +95,66 @@ It drafted my MS2 report section.
     game to victory and a reward pick, with invalid commands rejected.
 
 **MS3:**
-- **Files:** six new reward cards in `data/cards.json` (Hump Slam, Iron Wall,
-  Catch Breath, Toxic Cloud, Expose, Cactus Juice); three new tests in
-  `test/content_test.ml`; the README's card list, install line and
-  adding-a-card steps; and the AI acknowledgement comments at the top of
-  `lib/loader.ml`, `lib/loader.mli`, `lib/validate.ml`, `lib/validate.mli` and
-  `test/content_test.ml`.
-- **AI assistance:** Claude Code (Anthropic) wrote the cards, tests and README
-  changes from the team's MS3 plan. It also drafted that plan and the task
-  messages posted in Slack `#ms3`. It renamed two cards from the plan, Second
-  Wind and Adrenaline, because those are *Slay the Spire* card names.
-- **Checks (run by Claude Code):**
-  - `dune build` shows no warnings, and `dune test` passes all five suites,
-    with 58 content tests.
-  - The new tests check each new card's cost and effects, that every
-    non-starter card is in the reward pool, and that every enemy on the run
-    map for seeds 0 to 199 exists in `data/`.
-  - A planted bug (a map node naming an enemy that is not in `data/`) made the
-    map test fail with `seed 0: unknown enemy ID "dragon"`.
-  - A scripted fight played each new card. Every card did what its text says;
-    for example, Hump Slam on a Vulnerable Training Slime took it from 30 to 9
-    HP (14 × 1.5 = 21).
+- **Files:**
+  - PR #26: six new reward cards in `data/cards.json` (Hump Slam, Iron Wall,
+    Catch Breath, Toxic Cloud, Expose, Cactus Juice); three new tests in
+    `test/content_test.ml`; the README's card list, install line and
+    adding-a-card steps; and the AI acknowledgement comments at the top of
+    `lib/loader.ml`, `lib/loader.mli`, `lib/validate.ml`, `lib/validate.mli`
+    and `test/content_test.ml`.
+  - PRs #28 and #34: the README for the full game. That covers the intro, the
+    run rules (the five-row map, the elite, rest, the boss and gold), which
+    enemies are ordinary, elite and boss, adding an enemy to the map, the
+    `load` command, and the "Save file" section with autosave, the JSON format
+    and the reasons a save is rejected.
+- **AI assistance:** Claude Code (Anthropic) wrote the JSON for the cards, the tests, and README
+  changes from the team's MS3 plan.
+- **Review and checks:** I reviewed my code for correctness (especially the types and the inter-module communication). I also reviewed and edited the drafts for my README.md section.
+  - **Code review:** I reviewed all of Kiyam's PRs, checking for conflicts with the repo. His structure looked good and his logic did as well.
+  - **PR #26:**
+    - `dune build` shows no warnings, and `dune test` passes all five suites,
+      with 58 content tests.
+    - The new tests check each new card's cost and effects, that every
+      non-starter card is in the reward pool, and that every enemy on the run
+      map for seeds 0 to 199 exists in `data/`.
+    - A planted bug (a map node naming an enemy that is not in `data/`) made
+      the map test fail with `seed 0: unknown enemy ID "dragon"`.
+    - A scripted fight played each new card. Every card did what its text
+      says; for example, Hump Slam on a Vulnerable Training Slime took it from
+      30 to 9 HP (14 × 1.5 = 21).
+  - **Backup review of Kiyam's #27:** it covers each
+    point the plan asked me to check. `Map.validate` rejects a map with no
+    boss, an elite before row 3, and a route that skips the rest node; a test
+    validates the maps for seeds 1 to 1,000; there is one test per kind of bad
+    save; `Save`'s errors name the field; and it builds on Yojson 3.0.0. I
+    merged it.
+  - **Merging:** I merged #22 to #25 and #27 to #33; Grace merged my #26.
+    After #26 and #27, a fresh clone of `master` built with no warnings on
+    cs3110-2026fa, `dune build @doc` worked, and all 239 tests passed. After
+    #33, `master` builds with no warnings and all 303 tests pass.
+  - **Full runs:** after #27, the 200-run script finished
+    every run without an error. Every run reached the Camel King and 152 beat
+    it, and all six new cards were offered and played. After #33, the real
+    game played seeds 1 to 5 and 7 to the end: five wins and one loss (seed 5,
+    to the Camel King). `slay_save.json` existed after every step on the map
+    or a reward screen and was gone after the win and the loss.
+  - **README checked against the game:** the example
+    save is the one the game writes for seed 7 after its first fight, and
+    `Save.of_json` reads it and writes it back unchanged. `load` of that file
+    shows the same Rally, Expose and Wide Swing offer. The two error messages
+    shown are the game's own output. `load` is refused on the map, in a fight
+    and on a reward screen, and a new run replaces the save.
+  - **Manual run:** **not done yet**. [Fill in after 16:00: one full run of
+    your own, its seed and result, and anything that looked wrong.]
+  - **Fresh clone and `source.zip`:** **not done yet**. [Fill in after the
+    final merge: the commit it was built from, and that the unzipped copy
+    built and passed every test.]
+- **Backup learning:** As Kiyam's reviewer I read `lib/map.ml`, `lib/run.ml`
+  and `lib/save.ml` closely enough to document them: the README's map table,
+  rest healing (30% of max HP, rounded up) and the save format come from that
+  code, and the example save was checked against it. As Grace's backup, the
+  README's `load` and autosave text describes what `lib/game.ml` does, checked
+  by playing the real game.
 
 **Other sources:** Yojson and OUnit2 documentation. The game's genre and the
 starter card names Strike, Defend and Bash come from *Slay the Spire* (Mega
