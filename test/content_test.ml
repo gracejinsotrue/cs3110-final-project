@@ -1,3 +1,7 @@
+(* AI acknowledgement: written with AI assistance (Claude Code) from the team
+   plan; owner Carter Chamberlain (cjc423). AUTHORS.md says how it was
+   checked. *)
+
 (** Tests for [Loader], [Validate] and the real files in [data/]. Tests run
     from [_build/default/test], so fixtures are at ["fixtures/..."] and the
     real content is at ["../data"]. *)
@@ -124,13 +128,28 @@ let loader_valid_tests =
         [ Deal (Selected_enemy, 8); Apply_status (Selected_enemy, Vulnerable, 2) ]
         (find_card c "bash").card_effects;
       assert_equal 2 (find_card c "bash").card_cost;
-      assert_equal
-        [ "twin_jab"; "wide_swing"; "venom_dart"; "dull_blade"; "war_cry"; "rally" ]
+      assert_equal ~printer:(String.concat ", ")
+        [ "twin_jab"; "wide_swing"; "venom_dart"; "dull_blade"; "war_cry"; "rally";
+          "hump_slam"; "iron_wall"; "catch_breath"; "toxic_cloud"; "expose";
+          "cactus_juice" ]
         c.content_reward_pool;
       assert_equal (Ok ()) (Validate.content c);
       let slime = find_enemy c "training_slime" in
       assert_equal 30 slime.enemy_max_hp;
       assert_equal 5 slime.enemy_gold );
+    ( "real data has the MS3 reward cards with their agreed costs and effects" >:: fun _ ->
+      let c = get_ok "data" (Loader.load "../data") in
+      let check id cost effects =
+        let d = find_card c id in
+        assert_equal ~msg:(id ^ " cost") ~printer:string_of_int cost d.card_cost;
+        assert_equal ~msg:(id ^ " effects") effects d.card_effects
+      in
+      check "hump_slam" 2 [ Deal (Selected_enemy, 14) ];
+      check "iron_wall" 2 [ Gain_block 12 ];
+      check "catch_breath" 1 [ Gain_block 5; Draw 1 ];
+      check "toxic_cloud" 1 [ Apply_status (All_enemies, Poison, 3) ];
+      check "expose" 1 [ Apply_status (Selected_enemy, Vulnerable, 2); Draw 1 ];
+      check "cactus_juice" 0 [ Gain_energy 1; Draw 1 ] );
     ( "real data offers at least three non-starter reward cards" >:: fun _ ->
       let c = get_ok "data" (Loader.load "../data") in
       let rewards =
@@ -444,6 +463,33 @@ let reference_tests =
     ( "unknown reward pool IDs fail content validation" >:: fun _ ->
       let c = { (c ()) with content_reward_pool = [ "missing_card" ] } in
       assert_error_with [ "reward_pool"; "missing_card" ] (Validate.content c) );
+    ( "every non-starter card in data/ can be offered as a reward" >:: fun _ ->
+      let c = c () in
+      List.iter
+        (fun d ->
+          if not (List.mem d.card_id starter) then
+            assert_bool
+              (d.card_id ^ " is in cards.json but not in reward_pool, so no run can get it")
+              (List.mem d.card_id c.content_reward_pool))
+        c.content_cards );
+    ( "every enemy on the run map for seeds 0 to 199 is in data/" >:: fun _ ->
+      (* Uses [Run.new_run], so it checks the map players actually get,
+         whatever seed stream the map generator uses. *)
+      let c = c () in
+      let node_enemy n =
+        match n.node_kind with
+        | Fight id | Elite id | Boss id -> Some id
+        | Rest -> None
+      in
+      List.iter
+        (fun seed ->
+          let ids = List.filter_map node_enemy (Run.new_run ~seed).run_map in
+          match Validate.enemy_ids_known c ids with
+          | Ok () -> ()
+          | Error es ->
+              assert_failure
+                (Printf.sprintf "seed %d: %s" seed (String.concat "; " es)))
+        (List.init 200 Fun.id) );
   ]
 
 (* ---------- Reward offers (backup check for Kiyam's Rewards/Run) ---------- *)

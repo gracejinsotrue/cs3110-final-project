@@ -1,5 +1,8 @@
 {
-  "reward_pool": ["twin_jab", "wide_swing", "venom_dart", "dull_blade", "war_cry", "rally"],
+  "reward_pool": [
+    "twin_jab", "wide_swing", "venom_dart", "dull_blade", "war_cry", "rally",
+    "hump_slam", "iron_wall", "catch_breath", "toxic_cloud", "expose", "cactus_juice"
+  ],
   "cards": [
     {
       "id": "strike",
@@ -77,6 +80,57 @@
       "effects": [
         { "type": "draw", "amount": 2 },
         { "type": "gain_energy", "amount": 1 }
+      ]
+    },
+    {
+      "id": "hump_slam",
+      "name": "Hump Slam",
+      "cost": 2,
+      "description": "Deal 14 to one enemy",
+      "effects": [{ "type": "deal", "target": "selected_enemy", "amount": 14 }]
+    },
+    {
+      "id": "iron_wall",
+      "name": "Iron Wall",
+      "cost": 2,
+      "description": "Gain 12 block",
+      "effects": [{ "type": "gain_block", "amount": 12 }]
+    },
+    {
+      "id": "catch_breath",
+      "name": "Catch Breath",
+      "cost": 1,
+      "description": "Gain 5 block; draw 1 card",
+      "effects": [
+        { "type": "gain_block", "amount": 5 },
+        { "type": "draw", "amount": 1 }
+      ]
+    },
+    {
+      "id": "toxic_cloud",
+      "name": "Toxic Cloud",
+      "cost": 1,
+      "description": "Apply 3 Poison to all enemies",
+      "effects": [{ "type": "apply_status", "target": "all_enemies", "status": "poison", "amount": 3 }]
+    },
+    {
+      "id": "expose",
+      "name": "Expose",
+      "cost": 1,
+      "description": "Apply 2 Vulnerable to one enemy; draw 1 card",
+      "effects": [
+        { "type": "apply_status", "target": "selected_enemy", "status": "vulnerable", "amount": 2 },
+        { "type": "draw", "amount": 1 }
+      ]
+    },
+    {
+      "id": "cactus_juice",
+      "name": "Cactus Juice",
+      "cost": 0,
+      "description": "Gain 1 energy; draw 1 card",
+      "effects": [
+        { "type": "gain_energy", "amount": 1 },
+        { "type": "draw", "amount": 1 }
       ]
     }
   ]

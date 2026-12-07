@@ -19,7 +19,7 @@ Our communication, review, and contribution rules are in [TeamContract.md](TeamC
 You need OCaml 5 and opam (the CS 3110 switch works). Install the libraries once:
 
 ```bash
-opam install dune yojson ounit2 ansiterminal
+opam install dune yojson ounit2
 ```
 
 Then, from the repository root:
@@ -152,6 +152,28 @@ An **intent** is a player-facing `label` plus a list of `actions`, which run in 
 | `phase_at` | `pct`, `high`, `low` | Cycle `high` while HP ≥ `pct`%, then `low` once HP drops below. |
 | `random_choice` | `intents` | Pick one at random (seeded) each turn. |
 
+### Card list
+
+Every run starts with the three starter cards. The other twelve are in `reward_pool`, so a won fight can offer them.
+
+| Card | ID | Cost | Effect | Source |
+| --- | --- | --- | --- | --- |
+| Strike | `strike` | 1 | Deal 6 to one enemy | Starter (5 copies) |
+| Defend | `defend` | 1 | Gain 5 block | Starter (4 copies) |
+| Bash | `bash` | 2 | Deal 8; apply 2 Vulnerable to one enemy | Starter (1 copy) |
+| Twin Jab | `twin_jab` | 1 | Deal 4 to one enemy twice | Reward |
+| Wide Swing | `wide_swing` | 1 | Deal 5 to all enemies | Reward |
+| Venom Dart | `venom_dart` | 1 | Deal 3; apply 4 Poison to one enemy | Reward |
+| Dull Blade | `dull_blade` | 1 | Deal 5; apply 2 Weak to one enemy | Reward |
+| War Cry | `war_cry` | 1 | Gain 2 Strength | Reward |
+| Rally | `rally` | 1 | Draw 2 cards; gain 1 energy | Reward |
+| Hump Slam | `hump_slam` | 2 | Deal 14 to one enemy | Reward |
+| Iron Wall | `iron_wall` | 2 | Gain 12 block | Reward |
+| Catch Breath | `catch_breath` | 1 | Gain 5 block; draw 1 card | Reward |
+| Toxic Cloud | `toxic_cloud` | 1 | Apply 3 Poison to all enemies | Reward |
+| Expose | `expose` | 1 | Apply 2 Vulnerable to one enemy; draw 1 card | Reward |
+| Cactus Juice | `cactus_juice` | 0 | Gain 1 energy; draw 1 card | Reward |
+
 ### Enemy behaviors
 
 | Enemy | Pattern | Counterplay |
@@ -165,7 +187,7 @@ An **intent** is a player-facing `label` plus a list of `actions`, which run in 
 
 ### Adding a card or enemy
 
-1. Add an object to `data/cards.json` or `data/enemies.json` using the format above, with a new unique ID.
+1. Add an object to `data/cards.json` or `data/enemies.json` using the format above, with a new unique ID. Add a new non-starter card's ID to `reward_pool` too; a test fails if a card can never be offered. Then add a row to the card list or enemy behavior table above.
 2. Run `dune test`. One test loads the real `data/` files and fails with a message naming the file, entry and field if anything is malformed or invalid. A second test lists balance warnings, such as a 0-cost card dealing more than 6 damage, a card costing more than 3 energy, or an enemy that never attacks.
 3. A misspelled field (e.g. `"cots"`), an unknown tag (e.g. status `"stun"`), a duplicate ID or a negative cost all produce errors such as:
 

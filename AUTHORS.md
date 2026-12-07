@@ -94,6 +94,29 @@ It drafted my MS2 report section.
   - **For Grace:** PR #10 was built with the fix and played through a seeded
     game to victory and a reward pick, with invalid commands rejected.
 
+**MS3:**
+- **Files:** six new reward cards in `data/cards.json` (Hump Slam, Iron Wall,
+  Catch Breath, Toxic Cloud, Expose, Cactus Juice); three new tests in
+  `test/content_test.ml`; the README's card list, install line and
+  adding-a-card steps; and the AI acknowledgement comments at the top of
+  `lib/loader.ml`, `lib/loader.mli`, `lib/validate.ml`, `lib/validate.mli` and
+  `test/content_test.ml`.
+- **AI assistance:** Claude Code (Anthropic) wrote the cards, tests and README
+  changes from the team's MS3 plan. It also drafted that plan and the task
+  messages posted in Slack `#ms3`. It renamed two cards from the plan, Second
+  Wind and Adrenaline, because those are *Slay the Spire* card names.
+- **Checks (run by Claude Code):**
+  - `dune build` shows no warnings, and `dune test` passes all five suites,
+    with 58 content tests.
+  - The new tests check each new card's cost and effects, that every
+    non-starter card is in the reward pool, and that every enemy on the run
+    map for seeds 0 to 199 exists in `data/`.
+  - A planted bug (a map node naming an enemy that is not in `data/`) made the
+    map test fail with `seed 0: unknown enemy ID "dragon"`.
+  - A scripted fight played each new card. Every card did what its text says;
+    for example, Hump Slam on a Vulnerable Training Slime took it from 30 to 9
+    HP (14 × 1.5 = 21).
+
 **Other sources:** Yojson and OUnit2 documentation. The game's genre and the
 starter card names Strike, Defend and Bash come from *Slay the Spire* (Mega
 Crit). All other card and enemy names, values and text are our own.
