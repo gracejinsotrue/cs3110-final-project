@@ -35,3 +35,9 @@
  (libraries slay ounit2 yojson)
  (deps
   (source_tree ../data)))
+
+(test
+ (name full_run_test)
+ (libraries slay ounit2)
+ (deps
+  (source_tree ../data)))
