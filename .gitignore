@@ -2,3 +2,5 @@ _build/
 *.install
 .merlin
 slay_save.json
+_coverage/
+bisect*.coverage
