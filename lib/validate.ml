@@ -1,3 +1,7 @@
+(* AI acknowledgement: written with AI assistance (Claude Code) from the team
+   plan; owner Carter Chamberlain (cjc423). AUTHORS.md says how it was
+   checked. *)
+
 open Types
 
 (* ---------- Thresholds ---------- *)

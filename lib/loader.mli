@@ -1,3 +1,7 @@
+(* AI acknowledgement: written with AI assistance (Claude Code) from the team
+   plan; owner Carter Chamberlain (cjc423). AUTHORS.md says how it was
+   checked. *)
+
 (** Reading card and enemy definitions from JSON.
 
     The loader only turns JSON into [Types] values. It rejects anything
