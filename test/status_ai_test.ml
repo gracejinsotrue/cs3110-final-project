@@ -1,3 +1,5 @@
+(* AI acknowledgement: written with AI assistance (Claude Code); reviewed and
+   tested by Yuan Gao (yg626). See AUTHORS.md. *)
 (** Tests for [Status] (status arithmetic) and [Enemy_ai] (intent choice).
     Both modules are pure, so every test is a plain function call. *)
 

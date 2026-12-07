@@ -1,3 +1,5 @@
+(* AI acknowledgement: written with AI assistance (Claude Code); reviewed and
+   tested by Yuan Gao (yg626). See AUTHORS.md. *)
 open Types
 
 (** Returned when a behavior has no intent to offer (e.g. an empty list). *)

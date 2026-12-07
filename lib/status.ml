@@ -1,3 +1,5 @@
+(* AI acknowledgement: written with AI assistance (Claude Code); reviewed and
+   tested by Yuan Gao (yg626). See AUTHORS.md. *)
 open Types
 
 (** [count s m] is how many stacks/turns of [s] are in [m] (0 if absent). *)
