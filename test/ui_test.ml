@@ -79,7 +79,7 @@ let parse_tests =
          rejects "new 1 2";
          rejects ~hint:"choose 1" "choose";
          rejects "choose two";
-         rejects ~hint:"load save.json" "load";
+         rejects ~hint:"load slay_save.json" "load";
          rejects ~hint:"Type end" "end 1";
          rejects "deck all";
          rejects "quit now";
@@ -120,20 +120,25 @@ let help_tests =
   "help"
   >::: [
          ( "title" >:: fun _ ->
-           check Ui.Title ~has:[ "new"; "help"; "quit" ]
+           check Ui.Title
+             ~has:[ "new"; "load <file>"; "help"; "quit" ]
              ~lacks:[ "play"; "choose" ] );
          ( "map" >:: fun _ ->
            check Ui.Map
              ~has:[ "choose"; "deck"; "quit" ]
-             ~lacks:[ "play"; "new" ] );
+             ~lacks:[ "play"; "new"; "load" ] );
          ( "combat" >:: fun _ ->
            check Ui.Combat
              ~has:[ "play <card> [enemy]"; "end"; "deck" ]
-             ~lacks:[ "choose"; "new" ] );
+             ~lacks:[ "choose"; "new"; "load" ] );
          ( "reward" >:: fun _ ->
-           check Ui.Reward ~has:[ "choose"; "deck" ] ~lacks:[ "play"; "new" ] );
+           check Ui.Reward ~has:[ "choose"; "deck" ]
+             ~lacks:[ "play"; "new"; "load" ] );
          ( "game over" >:: fun _ ->
-           check Ui.Game_over ~has:[ "new" ] ~lacks:[ "play" ] );
+           check Ui.Game_over ~has:[ "new"; "load <file>" ] ~lacks:[ "play" ] );
+         ( "title screen explains autosave and load" >:: fun _ ->
+           assert_contains Ui.title "saved to slay_save.json";
+           assert_contains Ui.title "load slay_save.json" );
        ]
 
 let card ?(cost = 1) id name desc effects =

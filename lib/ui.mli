@@ -10,14 +10,14 @@
 
     Written with AI assistance (Claude Code); see the PR description. *)
 
-(** Which screen the player is on. [Main] uses it to pick the help text and to
+(** Which screen the player is on. [Game] uses it to pick the help text and to
     decide which commands are legal. *)
 type screen =
-  | Title  (** No run yet: start one or quit. *)
+  | Title  (** No run yet: start or load one, or quit. *)
   | Map  (** Choosing the next node. *)
   | Combat  (** A fight is in progress. *)
   | Reward  (** Choosing a card after winning a fight. *)
-  | Game_over  (** The run ended; the player may start another. *)
+  | Game_over  (** The run ended; the player may start another or load one. *)
 
 (** {1 Input} *)
 
@@ -45,7 +45,8 @@ val not_available : screen -> Types.command -> string
 (** {1 Output} *)
 
 val title : string
-(** The banner and first prompt shown at startup. *)
+(** The banner and first prompt shown at startup. It also says that the run
+    is autosaved to [slay_save.json] and how to load it. *)
 
 val help : screen -> string
 (** [help s] lists the commands legal on screen [s], one per line. *)

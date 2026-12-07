@@ -51,7 +51,7 @@ let parse line =
           let* seed = numeric ~what:"a seed" ~usage:new_usage s in
           Ok (New (Some seed))
       | "new", _ -> Error ("new takes at most one seed. " ^ new_usage)
-      | "load", [] -> Error "load needs a file name, e.g. load save.json."
+      | "load", [] -> Error "load needs a file name, e.g. load slay_save.json."
       | "load", _ -> Ok (Load (after_first_word line))
       | "play", [] -> Error ("play needs a card number. " ^ play_usage)
       | "play", [ c ] ->
@@ -141,11 +141,17 @@ let title =
       "";
       "Type new to start a run (or new <seed> to replay one), help for \
        commands, or quit to leave.";
+      "Your run is saved to slay_save.json each time you reach the map or a \
+       reward, and a new run replaces that save. Type load slay_save.json to \
+       continue a saved run.";
     ]
 
 let help_entries = function
   | Title | Game_over ->
-      [ ("new [seed]", "Start a run, optionally with a fixed seed") ]
+      [
+        ("new [seed]", "Start a run, optionally with a fixed seed");
+        ("load <file>", "Continue a saved run, e.g. load slay_save.json");
+      ]
   | Map ->
       [
         ("choose <n>", "Travel to map choice n"); ("deck", "Show your run deck");
