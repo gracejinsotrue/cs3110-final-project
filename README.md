@@ -46,7 +46,8 @@ Every number you type is the one shown on screen, counting from 1.
 
 | Command | Where | Meaning |
 | --- | --- | --- |
-| `new [seed]` | title | Start a run, optionally with a fixed seed |
+| `new [seed]` | title, game over | Start a run, optionally with a fixed seed |
+| `load <file>` | title, game over | Continue a saved run, e.g. `load slay_save.json` |
 | `choose <n>` | map, reward | Pick map node `n` or reward card `n` |
 | `play <card> [enemy]` | fight | Play hand card `card`; give `enemy` if the card hits one enemy |
 | `end` | fight | End your turn; enemies do what their intent said |
@@ -219,7 +220,9 @@ The map places the first four enemies in ordinary fights, the Oasis Warden as th
 
 ### Save file
 
-A run on the map or a reward screen can be stored as one JSON object. `Save.to_json` and `Save.of_json` convert between a run and this format, and `Save.write` and `Save.read` do the same through a file. This is seed 7 right after its first fight, waiting for a reward pick:
+**Autosave.** Each time you reach the map or a reward screen, the game writes your run to `slay_save.json` in the folder you started it from. Starting a new run replaces that file, and winning or losing deletes it. To pick up where you left off, start the game and type `load slay_save.json` (any path works) on the title or game-over screen. You return to the map or reward choice the run was saved at, and the run keeps autosaving from there. `load` is not available on the map, in a fight or on a reward screen. If the save cannot be written or deleted, the game prints a line starting with `Warning:` and play goes on. `slay_save.json` is listed in `.gitignore`.
+
+**Format.** A save is one JSON object, which the game writes on a single line. `Save.to_json` and `Save.of_json` convert between a run and this format, and `Save.write` and `Save.read` do the same through a file. This is seed 7 right after its first fight, waiting for a reward pick, spread over several lines for reading:
 
 ```json
 {
@@ -259,9 +262,15 @@ A run on the map or a reward screen can be stored as one JSON object. `Save.to_j
 | `next_encounter` | How many nodes you have entered. With `seed`, it fixes the next fight's shuffle and reward offer, so a loaded run plays out the same as the original. |
 | `phase` | `{ "type": "on_map" }`, or `{ "type": "reward_pending", "offer": [...] }` with the card IDs on offer. |
 
-Loading checks the save against the content in `data/` and rejects it with a message naming the field (for example `hp: must be between 1 and max_hp (80)`) when a field is missing, the version is not 1, a card or enemy ID is unknown, the map breaks the map rules, `visited` does not follow the map's edges, HP is outside 1 to `max_hp`, or the run is mid-fight, won or lost. Saving a run that is mid-fight, won or lost is refused too.
+Loading checks the save against the loaded cards and enemies and rejects it with a message naming the field when a field is missing, the version is not 1, a card or enemy ID is unknown, the map breaks the map rules, `visited` does not follow the map's edges, HP is outside 1 to `max_hp`, or the run is mid-fight, won or lost. Saving a run that is mid-fight, won or lost is refused too. A rejected or missing file leaves you on the same screen, for example:
 
-**Not in the game yet:** the `Save` module and its tests are done, but the game does not call it yet, so `load <file>` prints "Saving and loading are not available yet."
+```text
+> load slay_save.json
+Could not load slay_save.json: hp: must be between 1 and max_hp (80).
+
+> load old_run.json
+Could not load old_run.json: file not found.
+```
 
 ### Fixtures for tests
 
