@@ -157,6 +157,10 @@ An **intent** is a player-facing `label` plus a list of `actions`, which run in 
 | Enemy | Pattern | Counterplay |
 | --- | --- | --- |
 | `training_slime` | Attack 5, Defend 3, repeat | Block on attack turns, and hit hard on defend turns |
+| `sand_viper` | Each turn, one at random: Attack 7; Attack 3 + 3 Poison; Defend 6 | Its intent is shown before you act, so block on Bite turns. Kill it fast: Poison keeps hurting after the fight goes on |
+| `dune_guard` | Attack 8, Defend 5 + Attack 5, repeat. Below 40% HP: Defend 12 every turn | Get it from about 45% to 0 in one turn with your biggest hits, or it turtles behind 12 block |
+| `mirage_wisp` | 2 Weak, Attack 10, Defend 8, repeat | Low HP (28): try to kill it before its Attack 10 turn. Weak lowers your damage for two turns, so block then |
+| `oasis_warden` (elite) | At 50% HP or more: +2 Strength + Defend 8, Attack 10, repeat. Below 50%: Attack 6 twice, Attack 14 + 2 Vulnerable, repeat | Its Strength stacks every other turn, so a long fight gets dangerous. Once it's below half, block heavily on Crushing Blow turns |
 | `camel_king` (boss) | At 50% HP or more: +2 Strength, Attack 8, Defend 10 + Attack 5, repeat. Below 50%: Attack 16, Attack 6 + 3 Poison, 2 Weak + 2 Vulnerable, repeat | Its Strength stacks, so it hits harder the longer the fight lasts. Pace your damage so you aren't low on HP when it drops below half and starts hitting hard |
 
 ### Adding a card or enemy
