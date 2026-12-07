@@ -54,6 +54,67 @@ draft before approving the freeze.
 
 **Other sources:** none.
 
+**MS3:**
+- **Area:** the full-run simulation test, the test plan, coverage, and the
+  report and submission; backup owner for Status and enemy AI (Yuan).
+- **Files:** the new `test/full_run_test.ml` and its stanza in `test/dune`
+  (N1), with the team's test plan in the comment at its top (N3), PR #35;
+  the `bisect_ppx` instrumentation line in `lib/dune` and the coverage files
+  in `.gitignore` (N2), PR #36; the AI acknowledgement comments at the top of
+  `lib/types.ml` and `lib/sigs.ml` (N4) and this entry, PR #37; the
+  TeamContract wording in PR #22.
+- **AI assistance:** Claude Code (Anthropic) wrote the simulation test, the
+  test plan, the coverage setup, the acknowledgement comments and this entry
+  from the team's MS3 plan. It also wrote a throwaway script that plants bugs
+  one at a time (not committed).
+- **Review and checks:**
+  - **Code review:** **not done yet**. [Fill in: that I read
+    `full_run_test.ml` and its test plan, and anything I changed.]
+  - **`dune build` and `dune test --force`:** on OCaml 5.3.0 with Yojson
+    3.0.0, the build shows no warnings and all 309 tests pass, 6 of them in
+    `full_run_test`. [Fill in: rerun on my own cs3110-2026fa switch.]
+  - **What the simulation checks:** seeds 1 to 200, twice: once entering the
+    first reachable node (the task's policy) and once the last, because the
+    map lists the row-3 fight before the elite and the first-node bot never
+    meets the elite. After every step it checks that each play is accepted,
+    HP stays in range, energy and hand size follow Combat's rules, each node
+    is an edge from the last, rest heals ceil(30%), gold and the deck change
+    by the right amounts, and a won run ended on the boss. One test plays
+    seeds 1 to 20 through `Game.step` with the same choices and gets exactly
+    the same final run, so the printed numbers describe the real game.
+  - **Planted bugs (run by Claude Code):** 17 bugs, one at a time, in
+    `run.ml`, `map.ml`, `rewards.ml` and `combat.ml`. Against the first
+    version, a card's Draw being ignored got through, and drawing no cards at
+    the start of a turn was caught only because no run got past its first
+    fight. Hand-size checks were added for both. Now 15 of 17 make the suite
+    fail with a message naming the seed and step. The other 2 (`Map.available` ignoring visited nodes, or offering the
+    whole next row) act exactly like the correct code on generated maps;
+    `run_test` checks those rules on hand-written maps.
+  - **Results for the balance pass** (printed, not asserted): first-node
+    route, 200 of 200 runs reach the boss and 152 win (76.0%), with 26.0 HP
+    left on average on a win. Last-node route through the elite, 139 reach the
+    boss and 41 win (20.5%); 61 runs die to the elite.
+  - **Coverage (`bisect_ppx`):** 93.0% of the project with every suite.
+    Every module is above 80%: Combat 97.4%, Enemy_ai 100%, Game 93.2%,
+    Loader 93.1%, Map 89.1%, Rewards 100%, Run 95.7%, Save 82.9%, Status
+    100%, Ui 96.3%, Validate 97.4%. The full-run suite alone covers 55.3%.
+  - **Backup review of Yuan's PR #23 (enemies):** Carter merged it before I
+    reviewed, so I reviewed it on `master`. Each enemy matches the plan's
+    design (IDs, HP, gold, behavior type and intents). The one change,
+    Crushing Blow inflicting Vulnerable 2 instead of 1, is right: the
+    player's statuses tick at the end of the player's turn, so Vulnerable 1
+    would expire before any enemy attacked. Every Y2 check has a test
+    (turns 0 to 3 for each enemy, `dune_guard` at 18/46 and 19/46 HP,
+    `oasis_warden` at 37/75 and 38/75, and `sand_viper`'s 20 repeatable
+    intents and all 3 within 100 turns), and the real data passes `Validate`
+    with no warnings. I found no problems.
+  - **Backup learning:** the review above, and the simulation fights every
+    behavior type (cycle, defend-below, phase-at and random choice) through
+    real Combat with the real `Status` and `Enemy_ai`.
+  - **Manual run:** **not done yet**. [Fill in after the freeze.]
+- **Other sources:** the team's MS3 decisions and task messages; no external
+  sources.
+
 ## Carter Chamberlain (cjc423)
 
 **Area:** Content, loading and validation (primary owner), and the README.

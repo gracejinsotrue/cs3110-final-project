@@ -1,3 +1,7 @@
+(* AI acknowledgement: drafted with AI assistance (Claude Code) from the
+   team's own design discussion; owner Nick Lennon (ncl46). All five owners
+   reviewed it before the contract freeze (PR #5). See AUTHORS.md. *)
+
 (** Shared data shapes for Slay the Caml.
 
     This file is the team contract: every owner may construct and inspect

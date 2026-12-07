@@ -1,3 +1,7 @@
+(* AI acknowledgement: drafted with AI assistance (Claude Code) from the
+   team's own design discussion; owner Nick Lennon (ncl46). All five owners
+   reviewed it before the contract freeze (PR #5). See AUTHORS.md. *)
+
 (** Behavior contracts used by [Combat].
 
     [Combat.Make (Status) (Enemy_ai)] is written against these signatures,
