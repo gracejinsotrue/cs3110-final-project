@@ -10,7 +10,7 @@
 
     Written with AI assistance (Claude Code); see the PR description. *)
 
-(** Which screen the player is on. [Main] uses it to pick the help text and to
+(** Which screen the player is on. [Game] uses it to pick the help text and to
     decide which commands are legal. *)
 type screen =
   | Title  (** No run yet: start one or quit. *)
