@@ -16,7 +16,7 @@ let rec loop c state =
           print_endline msg;
           loop c state
       | Ok cmd ->
-          let state, text = Game.step c state cmd in
+          let state, text = Game.step ~save_file:Game.save_file c state cmd in
           print_endline text;
           loop c state)
 

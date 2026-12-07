@@ -8,22 +8,31 @@ let sprintf = Printf.sprintf
 
 (* Which screen the player is on, carrying what that screen needs. Combat
    state lives only inside [In_fight]; the run state alongside it is still the
-   one from before the fight, until [Run.after_combat] replaces it. *)
+   one from before the fight, until [Run.after_combat] replaces it.
+   [Run_over] keeps the run as it ended: [Won] or [Lost], or as it stood when
+   an error stopped it or the map had no node left. *)
 type state =
   | At_title
   | At_map of run_state
   | In_fight of run_state * Battle.t
   | At_reward of run_state
-  | Run_over
+  | Run_over of run_state
 
 let initial = At_title
+let save_file = "slay_save.json"
 
 let screen = function
   | At_title -> Ui.Title
   | At_map _ -> Ui.Map
   | In_fight _ -> Ui.Combat
   | At_reward _ -> Ui.Reward
-  | Run_over -> Ui.Game_over
+  | Run_over _ -> Ui.Game_over
+
+let run = function
+  | At_title -> None
+  | At_map r | In_fight (r, _) | At_reward r | Run_over r -> Some r
+
+let fight = function In_fight (_, f) -> Some (Battle.view f) | _ -> None
 
 let find_card c id = List.find_opt (fun d -> d.card_id = id) c.content_cards
 let find_enemy c id = List.find_opt (fun e -> e.enemy_id = id) c.content_enemies
@@ -36,16 +45,27 @@ let reward_ids r = match r.run_phase with Reward_pending ids -> ids | _ -> []
 let blocks parts = String.concat "\n\n" (List.filter (fun s -> s <> "") parts)
 
 (* Each node gets its own random stream from the seed and the encounter
-   counter, so replaying a seed (or reloading a save, once saves exist)
-   reproduces the same shuffles, intents and reward offers. The trailing tag
-   keeps the combat and reward streams independent. *)
+   counter, so replaying a seed or reloading a save reproduces the same
+   shuffles, intents and reward offers. The trailing tag keeps the combat and
+   reward streams independent. *)
 let node_rng r tag =
   Random.State.make [| r.run_seed; r.run_next_encounter; tag |]
 
 let show_map c r =
   match Run.available_nodes r with
-  | [] -> (Run_over, Ui.render_run_over r)
+  | [] -> (Run_over r, Ui.render_run_over r)
   | choices -> (At_map r, Ui.render_map c r choices)
+
+(* After a won fight or a load: the reward offer, or the map if there is none.
+   An empty reward pool leaves nothing to choose, and [Run.choose_reward] would
+   reject every choice, so an empty offer goes straight back to the map.
+   Callers never pass a [Fighting], [Won] or [Lost] run. *)
+let show_offer c r =
+  match r.run_phase with
+  | Reward_pending (_ :: _ as ids) ->
+      (At_reward r, Ui.render_rewards (cards_of c ids))
+  | Reward_pending [] | On_map | Fighting _ | Won | Lost ->
+      show_map c { r with run_phase = On_map }
 
 let start_run c seed =
   let seed =
@@ -59,13 +79,13 @@ let start_run c seed =
 let start_fight c r enemy_id =
   match find_enemy c enemy_id with
   | None ->
-      (Run_over, sprintf "The map names an unknown enemy \"%s\"." enemy_id)
+      (Run_over r, sprintf "The map names an unknown enemy \"%s\"." enemy_id)
   | Some enemy -> (
       match
         Battle.init (node_rng r 0) ~deck:(cards_of c r.run_deck) ~hp:r.run_hp
           ~max_hp:r.run_max_hp [ enemy ]
       with
-      | Error e -> (Run_over, "Could not start the fight: " ^ e)
+      | Error e -> (Run_over r, "Could not start the fight: " ^ e)
       | Ok f ->
           ( In_fight (r, f),
             blocks
@@ -104,17 +124,12 @@ let finish_fight c r res =
   in
   let headline = Ui.render_result res in
   match Run.after_combat r res ~reward_ids:offer with
-  | Error e -> (Run_over, blocks [ headline; e ])
+  | Error e -> (Run_over r, blocks [ headline; e ])
   | Ok r -> (
       match r.run_phase with
-      | Won | Lost -> (Run_over, blocks [ headline; Ui.render_run_over r ])
-      | Reward_pending (_ :: _ as ids) ->
-          (At_reward r, blocks [ headline; Ui.render_rewards (cards_of c ids) ])
-      | Reward_pending [] | On_map | Fighting _ ->
-          (* An empty reward pool leaves nothing to choose, and
-             [Run.choose_reward] would reject every choice, so skip straight
-             back to the map. *)
-          let st, text = show_map c { r with run_phase = On_map } in
+      | Won | Lost -> (Run_over r, blocks [ headline; Ui.render_run_over r ])
+      | Reward_pending _ | On_map | Fighting _ ->
+          let st, text = show_offer c r in
           (st, blocks [ headline; text ]))
 
 let continue_fight c r f prefix =
@@ -158,13 +173,33 @@ let choose_reward c r n =
       let st, text = show_map c r' in
       (st, blocks [ sprintf "%s was added to your deck." added; text ])
 
+(* [Save]'s messages can start with "save: " and Yojson's can run over two
+   lines; the player gets them on one line. *)
+let tidy msg =
+  let msg =
+    if String.starts_with ~prefix:"save: " msg then
+      String.sub msg 6 (String.length msg - 6)
+    else msg
+  in
+  String.map (fun ch -> if ch = '\n' then ' ' else ch) msg
+
+(* [Save.read] returns only runs saved on the map or at a reward. A missing
+   file gets a plain message instead of the system's. *)
+let load_run c state file =
+  match Save.read c file with
+  | Error _ when not (Sys.file_exists file) ->
+      (state, sprintf "Could not load %s: file not found." file)
+  | Error e -> (state, sprintf "Could not load %s: %s." file (tidy e))
+  | Ok r ->
+      let st, text = show_offer c r in
+      (st, blocks [ sprintf "Loaded %s (seed %d)." file r.run_seed; text ])
+
 (* [Quit] never reaches here: Main's loop handles it before calling [step]. *)
-let step c state cmd =
+let dispatch c state cmd =
   match (state, cmd) with
   | _, Help -> (state, Ui.help (screen state))
-  | (At_title | Run_over), New seed -> start_run c seed
-  | (At_title | Run_over), Load _ ->
-      (state, "Saving and loading are not available yet.")
+  | (At_title | Run_over _), New seed -> start_run c seed
+  | (At_title | Run_over _), Load file -> load_run c state file
   | At_map r, Choose n -> enter_node c r n
   | (At_map r | At_reward r), Show_deck ->
       (state, Ui.render_deck (cards_of c r.run_deck))
@@ -173,6 +208,32 @@ let step c state cmd =
   | In_fight (_, f), Show_deck -> (state, Ui.render_deck (Battle.fight_cards f))
   | At_reward r, Choose n -> choose_reward c r n
   | _, cmd -> (state, Ui.not_available (screen state) cmd)
+
+(* Keeps [file] in step with the run: written each time a step reaches the map
+   or a reward, deleted once the run is won or lost. A step that changes
+   nothing (help, deck, an invalid command) leaves the file alone, so a failing
+   disk warns once per arrival rather than on every command. *)
+let autosave file before (after, text) =
+  let changed = screen before <> screen after || run before <> run after in
+  let warn msg = (after, blocks [ text; "Warning: " ^ msg ]) in
+  match after with
+  | (At_map r | At_reward r) when changed -> (
+      match Save.write file r with
+      | Ok () -> (after, text)
+      | Error e ->
+          warn (sprintf "could not autosave to %s (%s)." file (tidy e)))
+  | Run_over r when changed && Run.is_terminal r -> (
+      try
+        if Sys.file_exists file then Sys.remove file;
+        (after, text)
+      with Sys_error e -> warn (sprintf "could not delete %s (%s)." file e))
+  | _ -> (after, text)
+
+let step ?save_file c state cmd =
+  let result = dispatch c state cmd in
+  match save_file with
+  | Some file -> autosave file state result
+  | None -> result
 
 (* [Map.enemy_ids] lists every enemy any seed's map can place, so a missing
    enemy stops the game at startup instead of partway through a run. *)
