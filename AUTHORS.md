@@ -254,7 +254,9 @@ It drafted my MS2 report section.
     `dune build @doc` worked, a scripted run autosaved and
     `load slay_save.json` restored it, and `git archive` made a `source.zip`
     with no `_build`, `.git` or save file. The unzipped copy built and
-    passed all 314 tests.
+    passed all 314 tests. For 9d70127 (#44, the last code change), a fresh
+    clone of the PR branch passed the same check with all 321 tests, and the
+    zip left out `demo/`. The commit after it only adds these two sentences.
 - **Backup learning:** As Kiyam's reviewer I read `lib/map.ml`, `lib/run.ml`
   and `lib/save.ml` closely enough to document them: the README's map table,
   rest healing (30% of max HP, rounded up) and the save format come from that
