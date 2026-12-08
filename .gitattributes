@@ -1,0 +1,2 @@
+# Keep the demo video out of source.zip (git archive); it stays in the repo.
+demo/ export-ignore
