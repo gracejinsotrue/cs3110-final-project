@@ -242,6 +242,53 @@ let warnings (c : content) =
   List.concat_map card_warnings c.content_cards
   @ List.concat_map enemy_warnings c.content_enemies
 
+(* ---------- Usage ---------- *)
+
+(* A reward offers up to this many distinct cards (see Rewards). *)
+let reward_offer_size = 3
+
+let usage_warnings (c : content) ~starter ~placed =
+  let pool = List.sort_uniq compare c.content_reward_pool in
+  let small_pool =
+    let n = List.length pool in
+    if n < reward_offer_size then
+      [
+        sprintf
+          "reward_pool: has %d distinct card%s, fewer than the %d a reward \
+           offers, so every reward offers the whole pool"
+          n (if n = 1 then "" else "s") reward_offer_size;
+      ]
+    else []
+  in
+  let starter_in_pool =
+    List.filter_map
+      (fun id ->
+        if List.mem id starter then
+          Some (sprintf "reward_pool: %S is a starter card" id)
+        else None)
+      pool
+  in
+  let unused_cards =
+    List.filter_map
+      (fun (d : card_def) ->
+        if List.mem d.card_id starter || List.mem d.card_id pool then None
+        else
+          Some
+            (sprintf "card %S: unused (not in the starter deck or reward_pool)"
+               d.card_id))
+      c.content_cards
+  in
+  let unused_enemies =
+    List.filter_map
+      (fun (e : enemy_def) ->
+        if List.mem e.enemy_id placed then None
+        else
+          Some
+            (sprintf "enemy %S: unused (the map never places it)" e.enemy_id))
+      c.content_enemies
+  in
+  List.concat [ small_pool; starter_in_pool; unused_cards; unused_enemies ]
+
 (* ---------- References ---------- *)
 
 let ids_known what known ids =

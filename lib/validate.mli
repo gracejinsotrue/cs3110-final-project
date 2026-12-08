@@ -34,6 +34,18 @@ val warnings : Types.content -> string list
     passed [content]; on invalid content the result is still defined but
     may be incomplete. *)
 
+val usage_warnings :
+  Types.content -> starter:string list -> placed:string list -> string list
+(** [usage_warnings c ~starter ~placed] lists content a run never uses, and
+    reward pools that make a reward a poor choice: a reward pool with fewer
+    than 3 distinct cards (every reward then offers the whole pool), a
+    starter card in the reward pool, a card in neither [starter] nor the
+    reward pool, and an enemy not in [placed]. [starter] is the starter
+    deck's card IDs ([(Run.new_run ~seed).run_deck]) and [placed] is the
+    enemy IDs the map can place ([Map.enemy_ids]). They are arguments so
+    that [Validate] depends only on [Types]. Like {!warnings}, these do not
+    stop the game. *)
+
 val card_ids_known : Types.content -> string list -> (unit, string list) result
 (** [card_ids_known c ids] checks that every ID in [ids] is a card in [c].
     Use it for the starter deck, reward offers and saved decks. *)

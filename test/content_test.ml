@@ -439,6 +439,81 @@ let warning_tests =
         (Validate.warnings (only_enemies [ mk_enemy (Phase_at (0, [ attack5 ], [ attack5 ])) ])) );
   ]
 
+(* ---------- Validate: usage warnings ---------- *)
+
+let real_starter = (Run.new_run ~seed:0).run_deck
+
+let usage c =
+  Validate.usage_warnings c ~starter:real_starter ~placed:Map.enemy_ids
+
+(* Three non-starter cards in the pool, the starter cards, and one enemy the
+   map places: nothing is unused. *)
+let used_content =
+  {
+    content_cards =
+      List.map (fun id -> mk_card ~id [ Gain_block 1 ])
+        [ "strike"; "defend"; "bash"; "a"; "b"; "c" ];
+    content_enemies = [ mk_enemy ~id:"training_slime" (Cycle [ attack5 ]) ];
+    content_reward_pool = [ "a"; "b"; "c" ];
+  }
+
+let usage_tests =
+  [
+    ( "real data uses every card and enemy, and its pool is a real choice"
+    >:: fun _ ->
+      let c = get_ok "data" (Loader.load "../data") in
+      assert_equal ~printer:show_errors [] (usage c) );
+    ( "dropping a card from the real reward pool leaves it unused" >:: fun _ ->
+      let c = get_ok "data" (Loader.load "../data") in
+      let pool = List.filter (( <> ) "cactus_juice") c.content_reward_pool in
+      let c = { c with content_reward_pool = pool } in
+      assert_equal ~printer:show_errors
+        [ {|card "cactus_juice": unused (not in the starter deck or reward_pool)|} ]
+        (usage c) );
+    ( "content with everything used has no usage warnings" >:: fun _ ->
+      assert_equal ~printer:show_errors [] (usage used_content) );
+    ( "reward pool under 3 distinct cards, counting repeats once" >:: fun _ ->
+      let with_pool p = usage { used_content with content_reward_pool = p } in
+      assert_equal ~printer:show_errors [] (with_pool [ "a"; "a"; "b"; "c" ]);
+      assert_mentions
+        [ "reward_pool: has 2 distinct cards, fewer than the 3" ]
+        (with_pool [ "a"; "b"; "a" ]);
+      assert_mentions [ "has 1 distinct card," ] (with_pool [ "a" ]) );
+    ( "starter card in the reward pool" >:: fun _ ->
+      let pool = [ "a"; "b"; "c"; "bash" ] in
+      assert_equal ~printer:show_errors
+        [ {|reward_pool: "bash" is a starter card|} ]
+        (usage { used_content with content_reward_pool = pool }) );
+    ( "unused card and enemy" >:: fun _ ->
+      let c =
+        {
+          used_content with
+          content_cards =
+            used_content.content_cards @ [ mk_card ~id:"spare" [ Draw 1 ] ];
+          content_enemies =
+            used_content.content_enemies
+            @ [ mk_enemy ~id:"lurker" (Cycle [ attack5 ]) ];
+        }
+      in
+      assert_equal ~printer:show_errors
+        [
+          {|card "spare": unused (not in the starter deck or reward_pool)|};
+          {|enemy "lurker": unused (the map never places it)|};
+        ]
+        (usage c) );
+    ( "starter and placed lists come from the arguments" >:: fun _ ->
+      let c =
+        { used_content with
+          content_cards = [ mk_card ~id:"strike" [ Gain_block 1 ] ] }
+      in
+      assert_equal ~printer:show_errors
+        [
+          {|card "strike": unused (not in the starter deck or reward_pool)|};
+          {|enemy "training_slime": unused (the map never places it)|};
+        ]
+        (Validate.usage_warnings c ~starter:[] ~placed:[]) );
+  ]
+
 (* ---------- Validate: references ---------- *)
 
 let reference_tests =
@@ -558,6 +633,7 @@ let suite =
          "loader: errors" >::: loader_error_tests;
          "validate: errors" >::: validate_error_tests;
          "validate: warnings" >::: warning_tests;
+         "validate: usage warnings" >::: usage_tests;
          "validate: references" >::: reference_tests;
          "rewards: offered IDs" >::: reward_tests;
        ]

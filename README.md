@@ -210,7 +210,7 @@ The map places the first four enemies in ordinary fights, the Oasis Warden as th
 ### Adding a card or enemy
 
 1. Add an object to `data/cards.json` or `data/enemies.json` using the format above, with a new unique ID. Add a new non-starter card's ID to `reward_pool` too; a test fails if a card can never be offered. A new enemy appears in runs only once its ID is added to `ordinary_ids` and `enemy_ids` in `lib/map.ml`. Then add a row to the card list or enemy behavior table above.
-2. Run `dune test`. One test loads the real `data/` files and fails with a message naming the file, entry and field if anything is malformed or invalid. A second test fails and lists any balance warnings, such as a 0-cost card dealing more than 6 damage, a card costing more than 3 energy, or an enemy that never attacks.
+2. Run `dune test`. One test loads the real `data/` files and fails with a message naming the file, entry and field if anything is malformed or invalid. A second test fails and lists any balance warnings, such as a 0-cost card dealing more than 6 damage, a card costing more than 3 energy, or an enemy that never attacks. A third fails and lists content a run never uses or a reward pool that makes rewards a poor choice: a card in neither the starter deck nor `reward_pool`, an enemy missing from `enemy_ids` in `lib/map.ml`, or a `reward_pool` with fewer than 3 cards or with a starter card in it.
 3. A misspelled field (e.g. `"cots"`), an unknown tag (e.g. status `"stun"`), a duplicate ID or a negative cost all produce errors such as:
 
    ```
