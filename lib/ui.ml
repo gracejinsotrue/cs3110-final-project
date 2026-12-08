@@ -115,8 +115,10 @@ let status_name = function
   | Vulnerable -> "Vulnerable"
   | Poison -> "Poison"
 
+let status_order = [ Strength; Weak; Vulnerable; Poison ]
+
 let render_statuses m =
-  [ Strength; Weak; Vulnerable; Poison ]
+  status_order
   |> List.filter_map (fun s ->
          Option.map
            (fun n -> sprintf "%s %d" (status_name s) n)
@@ -127,6 +129,44 @@ let render_statuses m =
 
 let statuses_suffix m =
   if m = [] then "" else "  Statuses: " ^ render_statuses m
+
+(* The rules these sentences state are the ones in [Status] and [Combat]:
+   Strength adds to each hit, Weak cuts outgoing attack damage to 75%,
+   Vulnerable raises incoming attack damage to 150%, and at the end of the
+   holder's turn Poison deals its stacks as damage that ignores block, then
+   Weak, Vulnerable and Poison each drop by 1. *)
+let describe_status ~player s n =
+  let subject, possessive, verb_s =
+    if player then ("you", "your", "") else ("it", "its", "s")
+  in
+  match s with
+  | Strength ->
+      sprintf
+        "Strength %d: %s attacks deal %d more damage per hit for the rest of \
+         the fight."
+        n possessive n
+  | Weak ->
+      sprintf
+        "Weak %d: %s attacks deal 25%% less damage. Drops by 1 at the end of \
+         %s turn."
+        n possessive possessive
+  | Vulnerable ->
+      sprintf
+        "Vulnerable %d: %s take%s 50%% more damage from attacks. Drops by 1 \
+         at the end of %s turn."
+        n subject verb_s possessive
+  | Poison ->
+      sprintf
+        "Poison %d: %s lose%s %d HP at the end of %s turn, ignoring block. \
+         Then Poison drops by 1."
+        n subject verb_s n possessive
+
+(* One explanation line per status in [m], in the same order as
+   [render_statuses]. *)
+let describe_statuses ~player m =
+  List.filter_map
+    (fun s -> Option.map (describe_status ~player s) (List.assoc_opt s m))
+    status_order
 
 let render_card n c =
   sprintf "%d. %s (%d energy): %s" n c.card_name c.card_cost c.card_description
@@ -187,8 +227,19 @@ let render_enemy e =
       (statuses_suffix e.ce_statuses);
     sprintf "   Intent: %s" e.ce_intent.intent_label;
   ]
+  @ List.map
+      (fun l -> "   " ^ l)
+      (describe_statuses ~player:false e.ce_statuses)
 
-let render_combat v =
+let turn_rule = String.make 60 '='
+
+(* A new turn gets a full-width banner so turns stand apart when scrolling
+   back; a screen redrawn later in the same turn gets a one-line header. *)
+let turn_header ~new_turn n =
+  if new_turn then [ turn_rule; sprintf "  TURN %d" n; turn_rule ]
+  else [ sprintf "-- Turn %d --" n ]
+
+let render_combat ?(new_turn = false) v =
   let enemies =
     match v.cv_enemies with
     | [] -> [ "  none" ]
@@ -200,16 +251,17 @@ let render_combat v =
     | cards -> indent (List.map (fun (n, c) -> render_card n c) cards)
   in
   String.concat "\n"
-    ([ sprintf "== Turn %d ==" v.cv_turn; ""; "Enemies:" ]
+    (turn_header ~new_turn v.cv_turn
+    @ [ ""; "Enemies:" ]
     @ enemies
     @ [
         "";
         sprintf "You  HP %d/%d  Block %d  Energy %d/%d%s" v.cv_player_hp
           v.cv_player_max_hp v.cv_player_block v.cv_energy v.cv_max_energy
           (statuses_suffix v.cv_player_statuses);
-        "";
-        "Hand:";
       ]
+    @ indent (describe_statuses ~player:true v.cv_player_statuses)
+    @ [ ""; "Hand:" ]
     @ hand
     @ [
         sprintf "Draw pile %d  Discard pile %d" v.cv_draw_count

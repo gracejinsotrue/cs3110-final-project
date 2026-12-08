@@ -744,6 +744,25 @@ let smoke_tests =
                in
                assert_bool "every run was offered the same cards twice"
                  (List.exists first_two (List.init 10 (fun i -> i + 1)))) );
+         ( "a new turn opens with a banner, and a play does not" >:: fun _ ->
+           with_save_file (fun save ->
+               let rule = String.make 60 '=' in
+               let banner n = Printf.sprintf "%s\n  TURN %d\n%s" rule n rule in
+               let map = steps save Game.initial [ New (Some 7) ] in
+               let fight, text = step save map (Choose 1) in
+               assert_screen Ui.Combat fight;
+               assert_contains text (banner 1);
+               let n, d = List.hd (Option.get (Game.fight fight)).cv_hand in
+               let target = if needs_target d then Some 1 else None in
+               let played, text = step save fight (Play (n, target)) in
+               assert_screen Ui.Combat played;
+               assert_contains text "-- Turn 1 --";
+               assert_bool "a play redrew the turn banner"
+                 (not (contains text rule));
+               let next, text = step save played End_turn in
+               assert_screen Ui.Combat next;
+               assert_contains text "Enemy turn:";
+               assert_contains text (banner 2)) );
        ]
 
 let () =

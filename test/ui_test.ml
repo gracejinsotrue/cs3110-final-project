@@ -227,6 +227,80 @@ let render_tests =
            assert_contains
              (Ui.render_combat { view with cv_hand = [] })
              "(empty)" );
+         ( "combat explains each status under the actor that has it"
+         >:: fun _ ->
+           let s = Ui.render_combat view in
+           (* The slime's line sits under its intent, and the beast, which
+              has no statuses, gets no explanation line. *)
+           assert_contains s
+             (String.concat "\n"
+                [
+                  "     Intent: Attack 5";
+                  "     Vulnerable 2: it takes 50% more damage from attacks. "
+                  ^ "Drops by 1 at the end of its turn.";
+                  "  2. Spore Beast  HP 30/30  Block 3";
+                  "     Intent: Defend 3";
+                  "";
+                  "You  HP 61/80";
+                ]);
+           assert_contains s
+             (String.concat "\n"
+                [
+                  "Statuses: Weak 1, Poison 3";
+                  "  Weak 1: your attacks deal 25% less damage. Drops by 1 at "
+                  ^ "the end of your turn.";
+                  "  Poison 3: you lose 3 HP at the end of your turn, ignoring "
+                  ^ "block. Then Poison drops by 1.";
+                  "";
+                  "Hand:";
+                ]) );
+         ( "combat with no statuses explains none" >:: fun _ ->
+           let calm =
+             {
+               view with
+               cv_player_statuses = [];
+               cv_enemies =
+                 List.map
+                   (fun e -> { e with ce_statuses = [] })
+                   view.cv_enemies;
+             }
+           in
+           let s = Ui.render_combat calm in
+           assert_lacks s "Statuses:";
+           assert_lacks s "Drops by 1";
+           assert_lacks s "at the end of" );
+         ( "each status says what it does to the player or an enemy"
+         >:: fun _ ->
+           let check ~player s n expected =
+             assert_equal ~printer:Fun.id expected
+               (Ui.describe_status ~player s n)
+           in
+           check ~player:true Strength 2
+             "Strength 2: your attacks deal 2 more damage per hit for the rest \
+              of the fight.";
+           check ~player:false Strength 3
+             "Strength 3: its attacks deal 3 more damage per hit for the rest \
+              of the fight.";
+           check ~player:false Weak 2
+             "Weak 2: its attacks deal 25% less damage. Drops by 1 at the end \
+              of its turn.";
+           check ~player:true Vulnerable 1
+             "Vulnerable 1: you take 50% more damage from attacks. Drops by 1 \
+              at the end of your turn.";
+           check ~player:false Poison 4
+             "Poison 4: it loses 4 HP at the end of its turn, ignoring block. \
+              Then Poison drops by 1." );
+         ( "a new turn gets a full-width banner, a redraw a one-line header"
+         >:: fun _ ->
+           let rule = String.make 60 '=' in
+           let first = Ui.render_combat ~new_turn:true view in
+           assert_bool "the banner is not the first line"
+             (String.starts_with ~prefix:(rule ^ "\n  TURN 4\n" ^ rule) first);
+           assert_lacks first "-- Turn 4 --";
+           let again = Ui.render_combat view in
+           assert_bool "the one-line header is not the first line"
+             (String.starts_with ~prefix:"-- Turn 4 --\n" again);
+           assert_lacks again rule );
          ( "statuses use a fixed order and say none when empty" >:: fun _ ->
            assert_equal ~printer:Fun.id "none" (Ui.render_statuses []);
            assert_equal ~printer:Fun.id "Strength 2, Vulnerable 1, Poison 4"
