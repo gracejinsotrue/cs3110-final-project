@@ -341,27 +341,40 @@ and ran their test suite.
 no external sources.
 
 **MS3:**
-- **Files:** generated five-row routes and map validation in `lib/map.ml(i)`;
-  seeded map creation in `lib/run.ml`; JSON save/load in `lib/save.ml(i)`;
-  `test/run_test.ml`, `test/save_test.ml`, their stanzas in `test/dune`, and
-  `slay_save.json` in `.gitignore`.
+- **Area:** generated maps, seeded map progression, and save/load support.
+- **Files:** PR #27 added generated five-row routes and map validation in
+  `lib/map.ml(i)`, seeded map creation in `lib/run.ml`, JSON save/load in
+  `lib/save.ml(i)`, `test/run_test.ml`, `test/save_test.ml`, their stanzas in
+  `test/dune`, and `slay_save.json` in `.gitignore`.
 - **AI assistance:** OpenAI Codex assisted with the map generator and
   validator, save format and parser, tests, acknowledgement comments and this
   section.
 - **Review and checks:**
-  - **Code review:** I personally reviewed the MS3 code and tests.
+  - **Code review:** I personally reviewed the map, run and save code and
+    tests. I also reviewed Grace's integrated game loop in `lib/game.ml` and
+    its tests; everything checked out.
+  - **Map and run behavior:** maps use a seeded five-row layout with ordinary
+    fights, a row-three elite, a rest node and a row-five boss. Validation
+    checks the route shape, legal forward edges, reachability, elite placement
+    and that every boss path passes through the rest. `Run.new_run` uses the
+    same seed to create a reproducible map.
+  - **Save behavior:** version 1 JSON preserves run progression. Loading checks
+    card and enemy IDs, map validity, HP and phase; saving is refused during a
+    fight and after a run ends.
+  - **Tests:** `test/run_test.ml` has 15 tests for deterministic and varying
+    seeds, 1,000 generated maps, invalid layouts, known enemy IDs, reaching
+    the boss through the rest, healing, run transitions and reward choices.
+    `test/save_test.ml` has 13 tests for fresh, mid-run and reward round trips,
+    malformed or unknown data, invalid phases and maps, and file read/write.
+  - **Build and test on PR #27:** `dune build` and `dune test --force` passed
+    all 236 tests on the Yojson 3.0.0 switch at that point.
   - **Manual test:** I manually tested the terminal game.
-  - **`dune build` and `dune test --force`:** build passed; all 236 tests
-    passed on the Yojson 3.0.0 switch.
-  - **Map and save tests:** map tests cover deterministic and varying seeds,
-    1,000 generated maps, invalid layouts, reachable paths, rest healing and
-    enemy IDs. Save tests cover fresh, mid-run and reward round trips;
-    malformed fields, IDs, maps, HP and phases; and file read/write.
-  - **Save/Main integration:** **not done yet**. The Save API is tested at the
-    module level; app-level autosave and load remain Grace's integration work.
+  - **Save/Main integration:** Grace completed app-level autosave and load in
+    `lib/game.ml`, using the Save API alongside `Map.enemy_ids`. I reviewed
+    the integration and its tests, and they checked out.
   - **Backup learning:** The MS2 entry describes how I learned Carter's
-    Loader/Validate area. For MS3, Grace's new game loop can use `Save.mli` and
-    `Map.enemy_ids`; integration in her files remains her work.
+    Loader/Validate area. For MS3, I reviewed how Grace's game loop uses
+    `Save.mli` and `Map.enemy_ids` to connect saving and map content.
 - **Other sources:** MS3 team decisions pasted in the project thread; no
   external sources.
 
