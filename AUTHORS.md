@@ -177,8 +177,24 @@ It drafted my MS2 report section.
     enemies are ordinary, elite and boss, adding an enemy to the map, the
     `load` command, and the "Save file" section with autosave, the JSON format
     and the reasons a save is rejected.
+  - PR #40: the fight screen explains every active status under the player
+    or enemy that has it (what it does and when it drops), and each new turn
+    opens with a full-width `TURN n` banner, so turns are easy to tell apart.
+    Files: `lib/ui.ml`, `lib/ui.mli`, `lib/game.ml`, `test/ui_test.ml` and
+    `test/game_test.ml`.
+  - PR #43: the demo video, `demo/final_project_demo.mp4` (8:23), and a
+    `.gitattributes` rule that keeps `demo/` out of `source.zip`.
+  - PR #44: `Validate.usage_warnings` in `lib/validate.ml(i)`, the last
+    content checks the team plan listed: a card in neither the starter deck
+    nor the reward pool, an enemy the map never places, and a reward pool with
+    fewer than 3 distinct cards or a starter card in it. Seven new tests in
+    `test/content_test.ml`, a README line in "Adding a card or enemy", and
+    this entry.
 - **AI assistance:** Claude Code (Anthropic) wrote the JSON for the cards, the tests, and README
-  changes from the team's MS3 plan.
+  changes from the team's MS3 plan. It also wrote the code and tests in PRs
+  #40 and #44, rendered the demo video in #43 from my FilmCraft edit (with
+  ffmpeg, from the cut list in the project file), and drafted the #40, #43
+  and #44 parts of this entry from the checks below.
 - **Review and checks:** I reviewed my code for correctness (especially the types and the inter-module communication). I also reviewed and edited the drafts for my README.md section.
   - **Code review:** I reviewed all of Kiyam's PRs, checking for conflicts with the repo. His structure looked good and his logic did as well.
   - **PR #26:**
@@ -201,7 +217,21 @@ It drafted my MS2 report section.
   - **Merging:** I merged #22 to #25 and #27 to #33; Grace merged my #26.
     After #26 and #27, a fresh clone of `master` built with no warnings on
     cs3110-2026fa, `dune build @doc` worked, and all 239 tests passed. After
-    #33, `master` builds with no warnings and all 303 tests pass.
+    #33, `master` builds with no warnings and all 303 tests pass; after #40,
+    314; with #44, 321.
+  - **PR #40 (fight screen):** each status line was checked against the
+    rules in `lib/status.ml` and `lib/combat.ml`. Five new tests: four in
+    `test/ui_test.ml` (a status's text appears under the actor that has it;
+    each status's text for the player and for an enemy; no text when nothing
+    is active; the banner against the one-line redraw header) and one in
+    `test/game_test.ml` (a new turn opens with the banner; playing a card
+    does not). In real seeded games all eight lines appeared
+    (four statuses, on the player and on an enemy), and the runs ended exactly
+    as they did before the change.
+  - **PR #44 (usage warnings):** the real `data/` files give no usage
+    warnings. Three planted bugs each made tests fail: counting a card
+    listed twice in `reward_pool` as two cards, calling starter cards unused,
+    and skipping the unused-enemy check.
   - **Full runs:** after #27, the 200-run script finished
     every run without an error. Every run reached the Camel King and 152 beat
     it, and all six new cards were offered and played. After #33, the real
@@ -214,11 +244,19 @@ It drafted my MS2 report section.
     shows the same Rally, Expose and Wide Swing offer. The two error messages
     shown are the game's own output. `load` is refused on the map, in a fight
     and on a reward screen, and a new run replaces the save.
-  - **Manual run:** **not done yet**. [Fill in after 16:00: one full run of
-    your own, its seed and result, and anything that looked wrong.]
-  - **Fresh clone and `source.zip`:** **not done yet**. [Fill in after the
-    final merge: the commit it was built from, and that the unzipped copy
-    built and passed every test.]
+  - **Manual run:** on 2026-12-07 I played seed 2770 by hand (`new 2770`),
+    recorded for the demo video. I beat the Camel King with 60/80 HP, 71 gold
+    and a 13-card deck. Nothing was confusing. If we kept going,
+    the next steps I would want are a shop, so gold buys something, and more
+    maps.
+  - **Fresh clone and `source.zip`:** for 53881e7 (after #40) a fresh clone of
+    `master` built with no warnings on cs3110-2026fa, all 314 tests passed,
+    `dune build @doc` worked, a scripted run autosaved and
+    `load slay_save.json` restored it, and `git archive` made a `source.zip`
+    with no `_build`, `.git` or save file. The unzipped copy built and
+    passed all 314 tests. For 9d70127 (#44, the last code change), a fresh
+    clone of the PR branch passed the same check with all 321 tests, and the
+    zip left out `demo/`. The commit after it only adds these two sentences.
 - **Backup learning:** As Kiyam's reviewer I read `lib/map.ml`, `lib/run.ml`
   and `lib/save.ml` closely enough to document them: the README's map table,
   rest healing (30% of max HP, rounded up) and the save format come from that
