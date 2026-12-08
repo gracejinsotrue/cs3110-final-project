@@ -68,11 +68,13 @@ draft before approving the freeze.
   from the team's MS3 plan. It also wrote a throwaway script that plants bugs
   one at a time (not committed).
 - **Review and checks:**
-  - **Code review:** **not done yet**. [Fill in: that I read
-    `full_run_test.ml` and its test plan, and anything I changed.]
+  - **Code review:** I read `full_run_test.ml` and its test plan and changed
+    nothing.
   - **`dune build` and `dune test --force`:** on OCaml 5.3.0 with Yojson
     3.0.0, the build shows no warnings and all 309 tests pass, 6 of them in
-    `full_run_test`. [Fill in: rerun on my own cs3110-2026fa switch.]
+    `full_run_test`. I reran both on my own cs3110-2026fa switch after the
+    merge (master at 9a5926b), with the same result and the same printed win
+    rates.
   - **What the simulation checks:** seeds 1 to 200, twice: once entering the
     first reachable node (the task's policy) and once the last, because the
     map lists the row-3 fight before the elite and the first-node bot never
@@ -111,7 +113,14 @@ draft before approving the freeze.
   - **Backup learning:** the review above, and the simulation fights every
     behavior type (cycle, defend-below, phase-at and random choice) through
     real Combat with the real `Status` and `Enemy_ai`.
-  - **Manual run:** **not done yet**. [Fill in after the freeze.]
+  - **Manual run:** after the freeze I played seed 3110 to a loss. I beat a
+    Training Slime (75/80 HP, 5 gold, took Iron Wall), then ended every turn
+    against the Sand Viper without playing a card. HP, block, Poison ticks and
+    the draw and discard piles matched the rules each turn; a Strike with no
+    target and a card with no energy left were refused with clear messages;
+    and the run ended at 0 HP on the game-over screen. One small issue: the
+    game-over line says "Type new to start another run, or quit." without
+    `load <file>`, though `help` there lists it.
 - **Other sources:** the team's MS3 decisions and task messages; no external
   sources.
 
