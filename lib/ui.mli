@@ -61,10 +61,21 @@ val render_card : int -> Types.card_def -> string
 (** [render_card n c] is one numbered line such as
     ["2. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy"]. *)
 
-val render_combat : Types.combat_view -> string
-(** [render_combat v] is the whole combat screen: the turn number, each living
-    enemy with its number, HP, block, statuses and intent, then the player's HP,
-    block, energy and statuses, the numbered hand, and the pile sizes. *)
+val describe_status : player:bool -> Types.status -> int -> string
+(** [describe_status ~player s n] is one sentence saying what [n] of status [s]
+    does to its holder, e.g. ["Weak 2: your attacks deal 25% less damage.
+    Drops by 1 at the end of your turn."] when [player] is [true], or the same
+    with "its" for an enemy. *)
+
+val render_combat : ?new_turn:bool -> Types.combat_view -> string
+(** [render_combat ~new_turn v] is the whole combat screen: the turn number,
+    each living enemy with its number, HP, block, statuses and intent, then the
+    player's HP, block, energy and statuses, the numbered hand, and the pile
+    sizes. Under each enemy and under the player there is one
+    {!describe_status} line per active status. With [~new_turn:true] (the
+    first screen of a turn) the turn number sits in a full-width banner of
+    [=] lines; otherwise (default) it is a one-line ["-- Turn n --"]
+    header. *)
 
 val render_enemy_turn :
   before:Types.combat_view -> after:Types.combat_view -> string

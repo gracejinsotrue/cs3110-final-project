@@ -91,7 +91,7 @@ let start_fight c r enemy_id =
             blocks
               [
                 sprintf "%s blocks your path!" enemy.enemy_name;
-                Ui.render_combat (Battle.view f);
+                Ui.render_combat ~new_turn:true (Battle.view f);
               ] ))
 
 let enter_node c r n =
@@ -132,10 +132,11 @@ let finish_fight c r res =
           let st, text = show_offer c r in
           (st, blocks [ headline; text ]))
 
-let continue_fight c r f prefix =
+let continue_fight c r f ~new_turn prefix =
   match Battle.result f with
   | None ->
-      (In_fight (r, f), blocks [ prefix; Ui.render_combat (Battle.view f) ])
+      ( In_fight (r, f),
+        blocks [ prefix; Ui.render_combat ~new_turn (Battle.view f) ] )
   | Some res ->
       let st, text = finish_fight c r res in
       (st, blocks [ prefix; text ])
@@ -148,13 +149,13 @@ let play c r f ~card ~target =
   in
   match Battle.play_card f ~hand_index:card ~target_index:target with
   | Error e -> (In_fight (r, f), e)
-  | Ok f' -> continue_fight c r f' (sprintf "You play %s." name)
+  | Ok f' -> continue_fight c r f' ~new_turn:false (sprintf "You play %s." name)
 
 let end_turn c r f =
   match Battle.end_turn f with
   | Error e -> (In_fight (r, f), e)
   | Ok f' ->
-      continue_fight c r f'
+      continue_fight c r f' ~new_turn:true
         (Ui.render_enemy_turn ~before:(Battle.view f) ~after:(Battle.view f'))
 
 let choose_reward c r n =
