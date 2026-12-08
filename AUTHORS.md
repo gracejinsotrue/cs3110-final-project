@@ -258,10 +258,10 @@ acknowledgement comment at the top of each file.
 - **Files:** the new `lib/game.ml`, `lib/game.mli` and `test/game_test.ml`
   (with its stanza in `test/dune`); `bin/main.ml`, `lib/ui.ml`, `lib/ui.mli`
   and `test/ui_test.ml`; the AI acknowledgement comments at the top of all
-  seven files. PRs [fill in the numbers]: G1 moves the game logic from
-  `bin/main.ml` into `Game`, G2 checks every enemy in `Map.enemy_ids` at
-  startup, G3 adds autosave and `load <file>`, G4 adds the smoke tests, and
-  G6 is this entry.
+  seven files. PRs: #30 (G1) moves the game logic from `bin/main.ml` into
+  `Game`, #32 (G2) checks every enemy in `Map.enemy_ids` at startup, #33 (G3)
+  adds autosave and `load <file>`, #31 (G4) adds the smoke tests, and #29
+  (G6) is this entry. The two recorded runs are in `runs/grace_ms3_runs.txt`.
 - **AI assistance:** Claude Code (Anthropic) wrote the code and tests above
   from the team's MS3 plan. It also wrote the PR descriptions, this entry and
   drafts of my report sections. It wrote two throwaway scripts that are not
@@ -270,8 +270,8 @@ acknowledgement comment at the top of each file.
   Code agents reviewed the changes, which led to more tests and clearer `load`
   messages.
 - **Review and checks:**
-  - **Code review:** **not done yet**. [Fill in: that I read `game.ml`,
-    `game.mli` and `game_test.ml`, and anything I changed or questioned.]
+  - **Code review:** I read `game.ml`, `game.mli` and `game_test.ml` in PRs
+    #30 to #33 before they merged, and changed nothing.
   - **`dune build` and `dune test --force`:** on cs3110-2026fa (Yojson
     3.0.0), the build shows no warnings and all 303 tests pass. That includes
     63 in `game_test` and 56 in `ui_test`.
@@ -298,18 +298,33 @@ acknowledgement comment at the top of each file.
     handle errors that `Game` rules out earlier, such as `Run.enter_node`
     rejecting a node that `Run.available_nodes` listed. The other 2 need a
     hand-edited save that ends on the boss.
-  - **Manual runs:** **not done yet**. [Fill in after 16:00: the two recorded
-    runs (a win and a loss), the file they are in, and anything that looked
-    wrong.]
+  - **Recorded runs (run by Claude Code, after the freeze):** at my request,
+    Claude Code typed commands into `bin/main.exe` built from master at
+    55c246b and recorded two runs in `runs/grace_ms3_runs.txt`. Seed 7 won:
+    it quit after the first reward and continued with `load slay_save.json`,
+    and ended with the same fights, rewards and 19 HP as seed 7 played in one
+    session. Seed 3 lost by ending every turn against the Sand Viper; each
+    turn's HP loss was the Poison tick plus the attack. The save was there
+    after the quit and gone after the win and the loss, and invalid commands
+    were refused with their usual messages. Nothing looked wrong.
   - **Backup learning:** G2 changed how `Game` calls Carter's `Validate`. Its
     tests rebuild `data/` without one enemy and check `Validate`'s exact
-    message. I merged Carter's PR #26. **Not done yet:** [Fill in: what I
-    checked in PR #26 before merging it, and how I would add a card or enemy
-    if Carter were away.]
+    message. Before merging Carter's PR #26, I read its six reward cards and
+    the new checks in `test/content_test.ml`, and ran `dune build` and
+    `dune test` on cs3110-2026fa. To add a card if Carter were away, I would
+    add it to `cards` in `data/cards.json` using existing effect types, and
+    its ID to `reward_pool`; `Validate.content` and `content_test` then check
+    it. A new enemy goes in `data/enemies.json`. To appear on a map, it also
+    needs a place in Kiyam's `lib/map.ml`, its ID in `Map.enemy_ids`, and its
+    ID in the six that `game_test` writes out.
   - **Merging:** Carter merged #22 to #25, #27 and #28 while my branches were
-    in progress, and I merged #26. **Not done yet:** [Fill in: the PRs I
-    merged after that, each after `dune build` and `dune test` on
-    cs3110-2026fa.]
+    in progress, and then my own PRs #29 to #33. I merged #26, and then #34
+    to #40: Nick's full-run test (#35), coverage stanza (#36) and AUTHORS
+    updates (#37, #38), Carter's README and AUTHORS section (#34) and fight
+    screen (#40), and Yuan's AUTHORS update (#39). Claude Code checked each
+    of my merge commits afterwards on cs3110-2026fa: each builds with no
+    warnings and passes every test (303 after #34 and #37, 309 after #35,
+    #36, #38 and #39, and 314 after #40).
 - **Other sources:** the team's MS3 decisions; no external sources.
 
 ## Kiyam Merali (km942)

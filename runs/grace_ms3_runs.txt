@@ -1,0 +1,2967 @@
+Grace Jin's MS3 runs of bin/main.exe: one win and one loss
+
+Recorded by Claude Code on 2026-12-07, at Grace's request, on master at
+55c246b, built on the cs3110-2026fa switch and run on the real data/ from an
+empty folder. A script typed each command after the "> " prompt. It played
+greedily (the first card the energy covers, at the first enemy) and took the
+first map choice and the first reward.
+
+Run 1, a win (seed 7), in two sessions:
+- Session 1: new 7, an invalid map choice, deck, then the first fight with
+  an invalid card number, and the first reward; then quit. slay_save.json
+  was there afterwards.
+- Session 2: load slay_save.json, then play to the end. The run won with 19
+  HP: the same fights, rewards and final HP as seed 7 played in one session.
+  slay_save.json was gone afterwards, and load says so.
+
+Run 2, a loss (seed 3): new 3, choose 1, then end every turn against the
+Sand Viper until defeat. Each turn's HP loss is the Poison tick plus the
+attack, as the rules say. slay_save.json was gone afterwards.
+
+Nothing looked wrong.
+
+========================================================================
+Run 1, session 1
+========================================================================
+SLAY THE CAML
+A terminal deck-builder. Read the enemy's intent, play your cards, grow your deck.
+
+Type new to start a run (or new <seed> to replay one), help for commands, or quit to leave.
+Your run is saved to slay_save.json each time you reach the map or a reward, and a new run replaces that save. Type load slay_save.json to continue a saved run.
+
+> new 7
+Starting a new run (seed 7).
+
+== Map ==
+HP 80/80  Gold 0  Deck 10 cards
+
+  Row 1: Fight: Mirage Wisp | Fight: Training Slime
+  Row 2: Fight: Mirage Wisp | Fight: Sand Viper | Fight: Training Slime
+  Row 3: Fight: Sand Viper | Elite: Oasis Warden
+  Row 4: Rest
+  Row 5: Boss: The Camel King
+
+Where to next?
+  1. Fight: Mirage Wisp (row 1)
+  2. Fight: Training Slime (row 1)
+Type choose <n>.
+
+> choose 9
+There is no choice 9; choose from 1 to 2.
+
+> deck
+Deck (10 cards):
+  5x Strike (1 energy): Deal 6 to one enemy
+  4x Defend (1 energy): Gain 5 block
+  1x Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+
+> choose 1
+Mirage Wisp blocks your path!
+
+============================================================
+  TURN 1
+============================================================
+
+Enemies:
+  1. Mirage Wisp  HP 28/28  Block 0
+     Intent: Haze: Weak 2
+
+You  HP 80/80  Block 0  Energy 3/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  4. Defend (1 energy): Gain 5 block
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 5  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> play 99
+There is no card 99 in your hand; choose a card from 1 to 5.
+
+> play 1 1
+You play Strike.
+
+-- Turn 1 --
+
+Enemies:
+  1. Mirage Wisp  HP 22/28  Block 0
+     Intent: Haze: Weak 2
+
+You  HP 80/80  Block 0  Energy 2/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  3. Defend (1 energy): Gain 5 block
+  4. Strike (1 energy): Deal 6 to one enemy
+Draw pile 5  Discard pile 1
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 1 --
+
+Enemies:
+  1. Mirage Wisp  HP 22/28  Block 0
+     Intent: Haze: Weak 2
+
+You  HP 80/80  Block 5  Energy 1/3
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+Draw pile 5  Discard pile 2
+
+Type play <card> [enemy], end, or help.
+
+> play 2
+You play Defend.
+
+-- Turn 1 --
+
+Enemies:
+  1. Mirage Wisp  HP 22/28  Block 0
+     Intent: Haze: Weak 2
+
+You  HP 80/80  Block 10  Energy 0/3
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+Draw pile 5  Discard pile 3
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Mirage Wisp: Haze: Weak 2
+You lost no HP.
+
+============================================================
+  TURN 2
+============================================================
+
+Enemies:
+  1. Mirage Wisp  HP 22/28  Block 0
+     Intent: Flare: Attack 10
+
+You  HP 80/80  Block 0  Energy 3/3  Statuses: Weak 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Defend (1 energy): Gain 5 block
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 0  Discard pile 5
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 2 --
+
+Enemies:
+  1. Mirage Wisp  HP 18/28  Block 0
+     Intent: Flare: Attack 10
+
+You  HP 80/80  Block 0  Energy 2/3  Statuses: Weak 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Defend (1 energy): Gain 5 block
+  4. Strike (1 energy): Deal 6 to one enemy
+Draw pile 0  Discard pile 6
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 2 --
+
+Enemies:
+  1. Mirage Wisp  HP 18/28  Block 0
+     Intent: Flare: Attack 10
+
+You  HP 80/80  Block 5  Energy 1/3  Statuses: Weak 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+Draw pile 0  Discard pile 7
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 2 --
+
+Enemies:
+  1. Mirage Wisp  HP 14/28  Block 0
+     Intent: Flare: Attack 10
+
+You  HP 80/80  Block 5  Energy 0/3  Statuses: Weak 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+Draw pile 0  Discard pile 8
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Mirage Wisp: Flare: Attack 10
+You lost 5 HP.
+
+============================================================
+  TURN 3
+============================================================
+
+Enemies:
+  1. Mirage Wisp  HP 14/28  Block 0
+     Intent: Fade: Defend 8
+
+You  HP 75/80  Block 0  Energy 3/3  Statuses: Weak 1
+  Weak 1: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Defend (1 energy): Gain 5 block
+  5. Defend (1 energy): Gain 5 block
+Draw pile 5  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 3 --
+
+Enemies:
+  1. Mirage Wisp  HP 10/28  Block 0
+     Intent: Fade: Defend 8
+
+You  HP 75/80  Block 0  Energy 2/3  Statuses: Weak 1
+  Weak 1: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Defend (1 energy): Gain 5 block
+  4. Defend (1 energy): Gain 5 block
+Draw pile 5  Discard pile 1
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 3 --
+
+Enemies:
+  1. Mirage Wisp  HP 10/28  Block 0
+     Intent: Fade: Defend 8
+
+You  HP 75/80  Block 5  Energy 1/3  Statuses: Weak 1
+  Weak 1: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Defend (1 energy): Gain 5 block
+Draw pile 5  Discard pile 2
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 3 --
+
+Enemies:
+  1. Mirage Wisp  HP 6/28  Block 0
+     Intent: Fade: Defend 8
+
+You  HP 75/80  Block 5  Energy 0/3  Statuses: Weak 1
+  Weak 1: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Defend (1 energy): Gain 5 block
+Draw pile 5  Discard pile 3
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Mirage Wisp: Fade: Defend 8
+You lost no HP.
+
+============================================================
+  TURN 4
+============================================================
+
+Enemies:
+  1. Mirage Wisp  HP 6/28  Block 8
+     Intent: Haze: Weak 2
+
+You  HP 75/80  Block 0  Energy 3/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Strike (1 energy): Deal 6 to one enemy
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 0  Discard pile 5
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 4 --
+
+Enemies:
+  1. Mirage Wisp  HP 6/28  Block 8
+     Intent: Haze: Weak 2
+
+You  HP 75/80  Block 5  Energy 2/3
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Strike (1 energy): Deal 6 to one enemy
+Draw pile 0  Discard pile 6
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Bash.
+
+-- Turn 4 --
+
+Enemies:
+  1. Mirage Wisp  HP 6/28  Block 0  Statuses: Vulnerable 2
+     Intent: Haze: Weak 2
+     Vulnerable 2: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 75/80  Block 5  Energy 0/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+Draw pile 0  Discard pile 7
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Mirage Wisp: Haze: Weak 2
+You lost no HP.
+
+============================================================
+  TURN 5
+============================================================
+
+Enemies:
+  1. Mirage Wisp  HP 6/28  Block 0  Statuses: Vulnerable 1
+     Intent: Flare: Attack 10
+     Vulnerable 1: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 75/80  Block 0  Energy 3/3  Statuses: Weak 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Defend (1 energy): Gain 5 block
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 5  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Bash.
+
+Victory! You have 75 HP left and earned 8 gold.
+
+Choose a card to add to your deck:
+  1. Rally (1 energy): Draw 2 cards; gain 1 energy
+  2. Expose (1 energy): Apply 2 Vulnerable to one enemy; draw 1 card
+  3. Wide Swing (1 energy): Deal 5 to all enemies
+Type choose <n>.
+
+> choose 1
+Rally was added to your deck.
+
+== Map ==
+HP 75/80  Gold 8  Deck 11 cards
+
+  Row 1: Fight: Mirage Wisp (you are here) | Fight: Training Slime
+  Row 2: Fight: Mirage Wisp | Fight: Sand Viper | Fight: Training Slime
+  Row 3: Fight: Sand Viper | Elite: Oasis Warden
+  Row 4: Rest
+  Row 5: Boss: The Camel King
+
+Where to next?
+  1. Fight: Mirage Wisp (row 2)
+  2. Fight: Sand Viper (row 2)
+  3. Fight: Training Slime (row 2)
+Type choose <n>.
+
+> quit
+Goodbye.
+
+========================================================================
+Run 1, session 2 (the game started again in the same folder)
+========================================================================
+SLAY THE CAML
+A terminal deck-builder. Read the enemy's intent, play your cards, grow your deck.
+
+Type new to start a run (or new <seed> to replay one), help for commands, or quit to leave.
+Your run is saved to slay_save.json each time you reach the map or a reward, and a new run replaces that save. Type load slay_save.json to continue a saved run.
+
+> load slay_save.json
+Loaded slay_save.json (seed 7).
+
+== Map ==
+HP 75/80  Gold 8  Deck 11 cards
+
+  Row 1: Fight: Mirage Wisp (you are here) | Fight: Training Slime
+  Row 2: Fight: Mirage Wisp | Fight: Sand Viper | Fight: Training Slime
+  Row 3: Fight: Sand Viper | Elite: Oasis Warden
+  Row 4: Rest
+  Row 5: Boss: The Camel King
+
+Where to next?
+  1. Fight: Mirage Wisp (row 2)
+  2. Fight: Sand Viper (row 2)
+  3. Fight: Training Slime (row 2)
+Type choose <n>.
+
+> choose 1
+Mirage Wisp blocks your path!
+
+============================================================
+  TURN 1
+============================================================
+
+Enemies:
+  1. Mirage Wisp  HP 28/28  Block 0
+     Intent: Haze: Weak 2
+
+You  HP 75/80  Block 0  Energy 3/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Defend (1 energy): Gain 5 block
+  4. Defend (1 energy): Gain 5 block
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 6  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 1 --
+
+Enemies:
+  1. Mirage Wisp  HP 28/28  Block 0
+     Intent: Haze: Weak 2
+
+You  HP 75/80  Block 5  Energy 2/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Defend (1 energy): Gain 5 block
+  4. Strike (1 energy): Deal 6 to one enemy
+Draw pile 6  Discard pile 1
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 1 --
+
+Enemies:
+  1. Mirage Wisp  HP 22/28  Block 0
+     Intent: Haze: Weak 2
+
+You  HP 75/80  Block 5  Energy 1/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+Draw pile 6  Discard pile 2
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 1 --
+
+Enemies:
+  1. Mirage Wisp  HP 22/28  Block 0
+     Intent: Haze: Weak 2
+
+You  HP 75/80  Block 10  Energy 0/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+Draw pile 6  Discard pile 3
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Mirage Wisp: Haze: Weak 2
+You lost no HP.
+
+============================================================
+  TURN 2
+============================================================
+
+Enemies:
+  1. Mirage Wisp  HP 22/28  Block 0
+     Intent: Flare: Attack 10
+
+You  HP 75/80  Block 0  Energy 3/3  Statuses: Weak 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Rally (1 energy): Draw 2 cards; gain 1 energy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  5. Defend (1 energy): Gain 5 block
+Draw pile 1  Discard pile 5
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Rally.
+
+-- Turn 2 --
+
+Enemies:
+  1. Mirage Wisp  HP 22/28  Block 0
+     Intent: Flare: Attack 10
+
+You  HP 75/80  Block 0  Energy 3/3  Statuses: Weak 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  4. Defend (1 energy): Gain 5 block
+  5. Strike (1 energy): Deal 6 to one enemy
+  6. Defend (1 energy): Gain 5 block
+Draw pile 4  Discard pile 1
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 2 --
+
+Enemies:
+  1. Mirage Wisp  HP 18/28  Block 0
+     Intent: Flare: Attack 10
+
+You  HP 75/80  Block 0  Energy 2/3  Statuses: Weak 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  3. Defend (1 energy): Gain 5 block
+  4. Strike (1 energy): Deal 6 to one enemy
+  5. Defend (1 energy): Gain 5 block
+Draw pile 4  Discard pile 2
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 2 --
+
+Enemies:
+  1. Mirage Wisp  HP 14/28  Block 0
+     Intent: Flare: Attack 10
+
+You  HP 75/80  Block 0  Energy 1/3  Statuses: Weak 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Defend (1 energy): Gain 5 block
+Draw pile 4  Discard pile 3
+
+Type play <card> [enemy], end, or help.
+
+> play 2
+You play Defend.
+
+-- Turn 2 --
+
+Enemies:
+  1. Mirage Wisp  HP 14/28  Block 0
+     Intent: Flare: Attack 10
+
+You  HP 75/80  Block 5  Energy 0/3  Statuses: Weak 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Defend (1 energy): Gain 5 block
+Draw pile 4  Discard pile 4
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Mirage Wisp: Flare: Attack 10
+You lost 5 HP.
+
+============================================================
+  TURN 3
+============================================================
+
+Enemies:
+  1. Mirage Wisp  HP 14/28  Block 0
+     Intent: Fade: Defend 8
+
+You  HP 70/80  Block 0  Energy 3/3  Statuses: Weak 1
+  Weak 1: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Defend (1 energy): Gain 5 block
+  4. Strike (1 energy): Deal 6 to one enemy
+  5. Rally (1 energy): Draw 2 cards; gain 1 energy
+Draw pile 6  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 3 --
+
+Enemies:
+  1. Mirage Wisp  HP 10/28  Block 0
+     Intent: Fade: Defend 8
+
+You  HP 70/80  Block 0  Energy 2/3  Statuses: Weak 1
+  Weak 1: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Rally (1 energy): Draw 2 cards; gain 1 energy
+Draw pile 6  Discard pile 1
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 3 --
+
+Enemies:
+  1. Mirage Wisp  HP 10/28  Block 0
+     Intent: Fade: Defend 8
+
+You  HP 70/80  Block 5  Energy 1/3  Statuses: Weak 1
+  Weak 1: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Rally (1 energy): Draw 2 cards; gain 1 energy
+Draw pile 6  Discard pile 2
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 3 --
+
+Enemies:
+  1. Mirage Wisp  HP 10/28  Block 0
+     Intent: Fade: Defend 8
+
+You  HP 70/80  Block 10  Energy 0/3  Statuses: Weak 1
+  Weak 1: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Rally (1 energy): Draw 2 cards; gain 1 energy
+Draw pile 6  Discard pile 3
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Mirage Wisp: Fade: Defend 8
+You lost no HP.
+
+============================================================
+  TURN 4
+============================================================
+
+Enemies:
+  1. Mirage Wisp  HP 10/28  Block 8
+     Intent: Haze: Weak 2
+
+You  HP 70/80  Block 0  Energy 3/3
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Strike (1 energy): Deal 6 to one enemy
+  5. Defend (1 energy): Gain 5 block
+Draw pile 1  Discard pile 5
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Bash.
+
+-- Turn 4 --
+
+Enemies:
+  1. Mirage Wisp  HP 10/28  Block 0  Statuses: Vulnerable 2
+     Intent: Haze: Weak 2
+     Vulnerable 2: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 70/80  Block 0  Energy 1/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Defend (1 energy): Gain 5 block
+Draw pile 1  Discard pile 6
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 4 --
+
+Enemies:
+  1. Mirage Wisp  HP 10/28  Block 0  Statuses: Vulnerable 2
+     Intent: Haze: Weak 2
+     Vulnerable 2: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 70/80  Block 5  Energy 0/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Defend (1 energy): Gain 5 block
+Draw pile 1  Discard pile 7
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Mirage Wisp: Haze: Weak 2
+You lost no HP.
+
+============================================================
+  TURN 5
+============================================================
+
+Enemies:
+  1. Mirage Wisp  HP 10/28  Block 0  Statuses: Vulnerable 1
+     Intent: Flare: Attack 10
+     Vulnerable 1: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 70/80  Block 0  Energy 3/3  Statuses: Weak 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Defend (1 energy): Gain 5 block
+  5. Defend (1 energy): Gain 5 block
+Draw pile 6  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 5 --
+
+Enemies:
+  1. Mirage Wisp  HP 4/28  Block 0  Statuses: Vulnerable 1
+     Intent: Flare: Attack 10
+     Vulnerable 1: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 70/80  Block 0  Energy 2/3  Statuses: Weak 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Defend (1 energy): Gain 5 block
+  4. Defend (1 energy): Gain 5 block
+Draw pile 6  Discard pile 1
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+Victory! You have 70 HP left and earned 8 gold.
+
+Choose a card to add to your deck:
+  1. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+  2. Iron Wall (2 energy): Gain 12 block
+  3. War Cry (1 energy): Gain 2 Strength
+Type choose <n>.
+
+> choose 1
+Cactus Juice was added to your deck.
+
+== Map ==
+HP 70/80  Gold 16  Deck 12 cards
+
+  Row 1: Fight: Mirage Wisp (visited) | Fight: Training Slime
+  Row 2: Fight: Mirage Wisp (you are here) | Fight: Sand Viper | Fight: Training Slime
+  Row 3: Fight: Sand Viper | Elite: Oasis Warden
+  Row 4: Rest
+  Row 5: Boss: The Camel King
+
+Where to next?
+  1. Fight: Sand Viper (row 3)
+  2. Elite: Oasis Warden (row 3)
+Type choose <n>.
+
+> choose 1
+Sand Viper blocks your path!
+
+============================================================
+  TURN 1
+============================================================
+
+Enemies:
+  1. Sand Viper  HP 38/38  Block 0
+     Intent: Venom Bite: Attack 3, Poison 3
+
+You  HP 70/80  Block 0  Energy 3/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Defend (1 energy): Gain 5 block
+  4. Defend (1 energy): Gain 5 block
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 7  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 1 --
+
+Enemies:
+  1. Sand Viper  HP 32/38  Block 0
+     Intent: Venom Bite: Attack 3, Poison 3
+
+You  HP 70/80  Block 0  Energy 2/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Defend (1 energy): Gain 5 block
+  3. Defend (1 energy): Gain 5 block
+  4. Strike (1 energy): Deal 6 to one enemy
+Draw pile 7  Discard pile 1
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 1 --
+
+Enemies:
+  1. Sand Viper  HP 32/38  Block 0
+     Intent: Venom Bite: Attack 3, Poison 3
+
+You  HP 70/80  Block 5  Energy 1/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+Draw pile 7  Discard pile 2
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 1 --
+
+Enemies:
+  1. Sand Viper  HP 32/38  Block 0
+     Intent: Venom Bite: Attack 3, Poison 3
+
+You  HP 70/80  Block 10  Energy 0/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+Draw pile 7  Discard pile 3
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Sand Viper: Venom Bite: Attack 3, Poison 3
+You lost no HP.
+
+============================================================
+  TURN 2
+============================================================
+
+Enemies:
+  1. Sand Viper  HP 32/38  Block 0
+     Intent: Bite: Attack 7
+
+You  HP 70/80  Block 0  Energy 3/3  Statuses: Poison 3
+  Poison 3: you lose 3 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Rally (1 energy): Draw 2 cards; gain 1 energy
+  3. Defend (1 energy): Gain 5 block
+  4. Strike (1 energy): Deal 6 to one enemy
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 2  Discard pile 5
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 2 --
+
+Enemies:
+  1. Sand Viper  HP 26/38  Block 0
+     Intent: Bite: Attack 7
+
+You  HP 70/80  Block 0  Energy 2/3  Statuses: Poison 3
+  Poison 3: you lose 3 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Rally (1 energy): Draw 2 cards; gain 1 energy
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Strike (1 energy): Deal 6 to one enemy
+Draw pile 2  Discard pile 6
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Rally.
+
+-- Turn 2 --
+
+Enemies:
+  1. Sand Viper  HP 26/38  Block 0
+     Intent: Bite: Attack 7
+
+You  HP 70/80  Block 0  Energy 2/3  Statuses: Poison 3
+  Poison 3: you lose 3 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+  5. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+Draw pile 0  Discard pile 7
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 2 --
+
+Enemies:
+  1. Sand Viper  HP 26/38  Block 0
+     Intent: Bite: Attack 7
+
+You  HP 70/80  Block 5  Energy 1/3  Statuses: Poison 3
+  Poison 3: you lose 3 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+  4. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+Draw pile 0  Discard pile 8
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 2 --
+
+Enemies:
+  1. Sand Viper  HP 20/38  Block 0
+     Intent: Bite: Attack 7
+
+You  HP 70/80  Block 5  Energy 0/3  Statuses: Poison 3
+  Poison 3: you lose 3 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+  3. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+Draw pile 0  Discard pile 9
+
+Type play <card> [enemy], end, or help.
+
+> play 2
+You play Cactus Juice.
+
+-- Turn 2 --
+
+Enemies:
+  1. Sand Viper  HP 20/38  Block 0
+     Intent: Bite: Attack 7
+
+You  HP 70/80  Block 5  Energy 1/3  Statuses: Poison 3
+  Poison 3: you lose 3 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+Draw pile 8  Discard pile 1
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 2 --
+
+Enemies:
+  1. Sand Viper  HP 14/38  Block 0
+     Intent: Bite: Attack 7
+
+You  HP 70/80  Block 5  Energy 0/3  Statuses: Poison 3
+  Poison 3: you lose 3 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+Draw pile 8  Discard pile 2
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Sand Viper: Bite: Attack 7
+You lost 5 HP.
+
+============================================================
+  TURN 3
+============================================================
+
+Enemies:
+  1. Sand Viper  HP 14/38  Block 0
+     Intent: Bite: Attack 7
+
+You  HP 65/80  Block 0  Energy 3/3  Statuses: Poison 2
+  Poison 2: you lose 2 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Rally (1 energy): Draw 2 cards; gain 1 energy
+  4. Defend (1 energy): Gain 5 block
+  5. Defend (1 energy): Gain 5 block
+Draw pile 3  Discard pile 4
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 3 --
+
+Enemies:
+  1. Sand Viper  HP 14/38  Block 0
+     Intent: Bite: Attack 7
+
+You  HP 65/80  Block 5  Energy 2/3  Statuses: Poison 2
+  Poison 2: you lose 2 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Rally (1 energy): Draw 2 cards; gain 1 energy
+  3. Defend (1 energy): Gain 5 block
+  4. Defend (1 energy): Gain 5 block
+Draw pile 3  Discard pile 5
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 3 --
+
+Enemies:
+  1. Sand Viper  HP 8/38  Block 0
+     Intent: Bite: Attack 7
+
+You  HP 65/80  Block 5  Energy 1/3  Statuses: Poison 2
+  Poison 2: you lose 2 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Rally (1 energy): Draw 2 cards; gain 1 energy
+  2. Defend (1 energy): Gain 5 block
+  3. Defend (1 energy): Gain 5 block
+Draw pile 3  Discard pile 6
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Rally.
+
+-- Turn 3 --
+
+Enemies:
+  1. Sand Viper  HP 8/38  Block 0
+     Intent: Bite: Attack 7
+
+You  HP 65/80  Block 5  Energy 1/3  Statuses: Poison 2
+  Poison 2: you lose 2 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Strike (1 energy): Deal 6 to one enemy
+Draw pile 1  Discard pile 7
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 3 --
+
+Enemies:
+  1. Sand Viper  HP 8/38  Block 0
+     Intent: Bite: Attack 7
+
+You  HP 65/80  Block 10  Energy 0/3  Statuses: Poison 2
+  Poison 2: you lose 2 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+Draw pile 1  Discard pile 8
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Sand Viper: Bite: Attack 7
+You lost 2 HP.
+
+============================================================
+  TURN 4
+============================================================
+
+Enemies:
+  1. Sand Viper  HP 8/38  Block 0
+     Intent: Coil: Defend 6
+
+You  HP 63/80  Block 0  Energy 3/3  Statuses: Poison 1
+  Poison 1: you lose 1 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Defend (1 energy): Gain 5 block
+  3. Defend (1 energy): Gain 5 block
+  4. Strike (1 energy): Deal 6 to one enemy
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 7  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 4 --
+
+Enemies:
+  1. Sand Viper  HP 8/38  Block 0
+     Intent: Coil: Defend 6
+
+You  HP 63/80  Block 5  Energy 2/3  Statuses: Poison 1
+  Poison 1: you lose 1 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Strike (1 energy): Deal 6 to one enemy
+Draw pile 7  Discard pile 1
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 4 --
+
+Enemies:
+  1. Sand Viper  HP 8/38  Block 0
+     Intent: Coil: Defend 6
+
+You  HP 63/80  Block 10  Energy 1/3  Statuses: Poison 1
+  Poison 1: you lose 1 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+Draw pile 7  Discard pile 2
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 4 --
+
+Enemies:
+  1. Sand Viper  HP 8/38  Block 0
+     Intent: Coil: Defend 6
+
+You  HP 63/80  Block 15  Energy 0/3  Statuses: Poison 1
+  Poison 1: you lose 1 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+Draw pile 7  Discard pile 3
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Sand Viper: Coil: Defend 6
+You lost 1 HP.
+
+============================================================
+  TURN 5
+============================================================
+
+Enemies:
+  1. Sand Viper  HP 8/38  Block 6
+     Intent: Venom Bite: Attack 3, Poison 3
+
+You  HP 62/80  Block 0  Energy 3/3
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Defend (1 energy): Gain 5 block
+  5. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+Draw pile 2  Discard pile 5
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Bash.
+
+-- Turn 5 --
+
+Enemies:
+  1. Sand Viper  HP 6/38  Block 0  Statuses: Vulnerable 2
+     Intent: Venom Bite: Attack 3, Poison 3
+     Vulnerable 2: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 62/80  Block 0  Energy 1/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Defend (1 energy): Gain 5 block
+  4. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+Draw pile 2  Discard pile 6
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+Victory! You have 62 HP left and earned 8 gold.
+
+Choose a card to add to your deck:
+  1. Iron Wall (2 energy): Gain 12 block
+  2. Twin Jab (1 energy): Deal 4 to one enemy twice
+  3. Expose (1 energy): Apply 2 Vulnerable to one enemy; draw 1 card
+Type choose <n>.
+
+> choose 1
+Iron Wall was added to your deck.
+
+== Map ==
+HP 62/80  Gold 24  Deck 13 cards
+
+  Row 1: Fight: Mirage Wisp (visited) | Fight: Training Slime
+  Row 2: Fight: Mirage Wisp (visited) | Fight: Sand Viper | Fight: Training Slime
+  Row 3: Fight: Sand Viper (you are here) | Elite: Oasis Warden
+  Row 4: Rest
+  Row 5: Boss: The Camel King
+
+Where to next?
+  1. Rest (row 4)
+Type choose <n>.
+
+> choose 1
+You rest and recover 18 HP.
+
+== Map ==
+HP 80/80  Gold 24  Deck 13 cards
+
+  Row 1: Fight: Mirage Wisp (visited) | Fight: Training Slime
+  Row 2: Fight: Mirage Wisp (visited) | Fight: Sand Viper | Fight: Training Slime
+  Row 3: Fight: Sand Viper (visited) | Elite: Oasis Warden
+  Row 4: Rest (you are here)
+  Row 5: Boss: The Camel King
+
+Where to next?
+  1. Boss: The Camel King (row 5)
+Type choose <n>.
+
+> choose 1
+The Camel King blocks your path!
+
+============================================================
+  TURN 1
+============================================================
+
+Enemies:
+  1. The Camel King  HP 120/120  Block 0
+     Intent: Gather Strength (+2 Strength)
+
+You  HP 80/80  Block 0  Energy 3/3
+
+Hand:
+  1. Iron Wall (2 energy): Gain 12 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Strike (1 energy): Deal 6 to one enemy
+  5. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+Draw pile 8  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Iron Wall.
+
+-- Turn 1 --
+
+Enemies:
+  1. The Camel King  HP 120/120  Block 0
+     Intent: Gather Strength (+2 Strength)
+
+You  HP 80/80  Block 12  Energy 1/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+Draw pile 8  Discard pile 1
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 1 --
+
+Enemies:
+  1. The Camel King  HP 114/120  Block 0
+     Intent: Gather Strength (+2 Strength)
+
+You  HP 80/80  Block 12  Energy 0/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+Draw pile 8  Discard pile 2
+
+Type play <card> [enemy], end, or help.
+
+> play 3
+You play Cactus Juice.
+
+-- Turn 1 --
+
+Enemies:
+  1. The Camel King  HP 114/120  Block 0
+     Intent: Gather Strength (+2 Strength)
+
+You  HP 80/80  Block 12  Energy 1/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+Draw pile 7  Discard pile 3
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 1 --
+
+Enemies:
+  1. The Camel King  HP 108/120  Block 0
+     Intent: Gather Strength (+2 Strength)
+
+You  HP 80/80  Block 12  Energy 0/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+Draw pile 7  Discard pile 4
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  The Camel King: Gather Strength (+2 Strength)
+You lost no HP.
+
+============================================================
+  TURN 2
+============================================================
+
+Enemies:
+  1. The Camel King  HP 108/120  Block 0  Statuses: Strength 2
+     Intent: Attack 8
+     Strength 2: its attacks deal 2 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 0  Energy 3/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Rally (1 energy): Draw 2 cards; gain 1 energy
+  5. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+Draw pile 2  Discard pile 6
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 2 --
+
+Enemies:
+  1. The Camel King  HP 108/120  Block 0  Statuses: Strength 2
+     Intent: Attack 8
+     Strength 2: its attacks deal 2 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 5  Energy 2/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Rally (1 energy): Draw 2 cards; gain 1 energy
+  4. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+Draw pile 2  Discard pile 7
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 2 --
+
+Enemies:
+  1. The Camel King  HP 108/120  Block 0  Statuses: Strength 2
+     Intent: Attack 8
+     Strength 2: its attacks deal 2 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 10  Energy 1/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Rally (1 energy): Draw 2 cards; gain 1 energy
+  3. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+Draw pile 2  Discard pile 8
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 2 --
+
+Enemies:
+  1. The Camel King  HP 102/120  Block 0  Statuses: Strength 2
+     Intent: Attack 8
+     Strength 2: its attacks deal 2 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 10  Energy 0/3
+
+Hand:
+  1. Rally (1 energy): Draw 2 cards; gain 1 energy
+  2. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+Draw pile 2  Discard pile 9
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  The Camel King: Attack 8
+You lost no HP.
+
+============================================================
+  TURN 3
+============================================================
+
+Enemies:
+  1. The Camel King  HP 102/120  Block 0  Statuses: Strength 2
+     Intent: Defend 10, Attack 5
+     Strength 2: its attacks deal 2 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 0  Energy 3/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Defend (1 energy): Gain 5 block
+  3. Defend (1 energy): Gain 5 block
+  4. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+  5. Defend (1 energy): Gain 5 block
+Draw pile 8  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 3 --
+
+Enemies:
+  1. The Camel King  HP 102/120  Block 0  Statuses: Strength 2
+     Intent: Defend 10, Attack 5
+     Strength 2: its attacks deal 2 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 5  Energy 2/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Defend (1 energy): Gain 5 block
+  3. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+  4. Defend (1 energy): Gain 5 block
+Draw pile 8  Discard pile 1
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 3 --
+
+Enemies:
+  1. The Camel King  HP 102/120  Block 0  Statuses: Strength 2
+     Intent: Defend 10, Attack 5
+     Strength 2: its attacks deal 2 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 10  Energy 1/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+  3. Defend (1 energy): Gain 5 block
+Draw pile 8  Discard pile 2
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 3 --
+
+Enemies:
+  1. The Camel King  HP 102/120  Block 0  Statuses: Strength 2
+     Intent: Defend 10, Attack 5
+     Strength 2: its attacks deal 2 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 15  Energy 0/3
+
+Hand:
+  1. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+  2. Defend (1 energy): Gain 5 block
+Draw pile 8  Discard pile 3
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Cactus Juice.
+
+-- Turn 3 --
+
+Enemies:
+  1. The Camel King  HP 102/120  Block 0  Statuses: Strength 2
+     Intent: Defend 10, Attack 5
+     Strength 2: its attacks deal 2 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 15  Energy 1/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+Draw pile 7  Discard pile 4
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 3 --
+
+Enemies:
+  1. The Camel King  HP 102/120  Block 0  Statuses: Strength 2
+     Intent: Defend 10, Attack 5
+     Strength 2: its attacks deal 2 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 20  Energy 0/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+Draw pile 7  Discard pile 5
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  The Camel King: Defend 10, Attack 5
+You lost no HP.
+
+============================================================
+  TURN 4
+============================================================
+
+Enemies:
+  1. The Camel King  HP 102/120  Block 10  Statuses: Strength 2
+     Intent: Gather Strength (+2 Strength)
+     Strength 2: its attacks deal 2 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 0  Energy 3/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  4. Strike (1 energy): Deal 6 to one enemy
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 2  Discard pile 6
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 4 --
+
+Enemies:
+  1. The Camel King  HP 102/120  Block 4  Statuses: Strength 2
+     Intent: Gather Strength (+2 Strength)
+     Strength 2: its attacks deal 2 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 0  Energy 2/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Strike (1 energy): Deal 6 to one enemy
+Draw pile 2  Discard pile 7
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 4 --
+
+Enemies:
+  1. The Camel King  HP 100/120  Block 0  Statuses: Strength 2
+     Intent: Gather Strength (+2 Strength)
+     Strength 2: its attacks deal 2 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 0  Energy 1/3
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+Draw pile 2  Discard pile 8
+
+Type play <card> [enemy], end, or help.
+
+> play 2 1
+You play Strike.
+
+-- Turn 4 --
+
+Enemies:
+  1. The Camel King  HP 94/120  Block 0  Statuses: Strength 2
+     Intent: Gather Strength (+2 Strength)
+     Strength 2: its attacks deal 2 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 0  Energy 0/3
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+Draw pile 2  Discard pile 9
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  The Camel King: Gather Strength (+2 Strength)
+You lost no HP.
+
+============================================================
+  TURN 5
+============================================================
+
+Enemies:
+  1. The Camel King  HP 94/120  Block 0  Statuses: Strength 4
+     Intent: Attack 8
+     Strength 4: its attacks deal 4 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 0  Energy 3/3
+
+Hand:
+  1. Iron Wall (2 energy): Gain 12 block
+  2. Rally (1 energy): Draw 2 cards; gain 1 energy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Defend (1 energy): Gain 5 block
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 8  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Iron Wall.
+
+-- Turn 5 --
+
+Enemies:
+  1. The Camel King  HP 94/120  Block 0  Statuses: Strength 4
+     Intent: Attack 8
+     Strength 4: its attacks deal 4 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 12  Energy 1/3
+
+Hand:
+  1. Rally (1 energy): Draw 2 cards; gain 1 energy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Defend (1 energy): Gain 5 block
+  4. Strike (1 energy): Deal 6 to one enemy
+Draw pile 8  Discard pile 1
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Rally.
+
+-- Turn 5 --
+
+Enemies:
+  1. The Camel King  HP 94/120  Block 0  Statuses: Strength 4
+     Intent: Attack 8
+     Strength 4: its attacks deal 4 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 12  Energy 1/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Strike (1 energy): Deal 6 to one enemy
+  5. Defend (1 energy): Gain 5 block
+Draw pile 6  Discard pile 2
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 5 --
+
+Enemies:
+  1. The Camel King  HP 88/120  Block 0  Statuses: Strength 4
+     Intent: Attack 8
+     Strength 4: its attacks deal 4 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 12  Energy 0/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Defend (1 energy): Gain 5 block
+Draw pile 6  Discard pile 3
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  The Camel King: Attack 8
+You lost no HP.
+
+============================================================
+  TURN 6
+============================================================
+
+Enemies:
+  1. The Camel King  HP 88/120  Block 0  Statuses: Strength 4
+     Intent: Defend 10, Attack 5
+     Strength 4: its attacks deal 4 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 0  Energy 3/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Defend (1 energy): Gain 5 block
+  5. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+Draw pile 1  Discard pile 7
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 6 --
+
+Enemies:
+  1. The Camel King  HP 88/120  Block 0  Statuses: Strength 4
+     Intent: Defend 10, Attack 5
+     Strength 4: its attacks deal 4 more damage per hit for the rest of the fight.
+
+You  HP 80/80  Block 5  Energy 2/3
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Defend (1 energy): Gain 5 block
+  4. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+Draw pile 1  Discard pile 8
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Bash.
+
+-- Turn 6 --
+
+Enemies:
+  1. The Camel King  HP 80/120  Block 0  Statuses: Strength 4, Vulnerable 2
+     Intent: Defend 10, Attack 5
+     Strength 4: its attacks deal 4 more damage per hit for the rest of the fight.
+     Vulnerable 2: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 80/80  Block 5  Energy 0/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+Draw pile 1  Discard pile 9
+
+Type play <card> [enemy], end, or help.
+
+> play 3
+You play Cactus Juice.
+
+-- Turn 6 --
+
+Enemies:
+  1. The Camel King  HP 80/120  Block 0  Statuses: Strength 4, Vulnerable 2
+     Intent: Defend 10, Attack 5
+     Strength 4: its attacks deal 4 more damage per hit for the rest of the fight.
+     Vulnerable 2: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 80/80  Block 5  Energy 1/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+Draw pile 0  Discard pile 10
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 6 --
+
+Enemies:
+  1. The Camel King  HP 71/120  Block 0  Statuses: Strength 4, Vulnerable 2
+     Intent: Defend 10, Attack 5
+     Strength 4: its attacks deal 4 more damage per hit for the rest of the fight.
+     Vulnerable 2: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 80/80  Block 5  Energy 0/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+Draw pile 0  Discard pile 11
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  The Camel King: Defend 10, Attack 5
+You lost 4 HP.
+
+============================================================
+  TURN 7
+============================================================
+
+Enemies:
+  1. The Camel King  HP 71/120  Block 10  Statuses: Strength 4, Vulnerable 1
+     Intent: Gather Strength (+2 Strength)
+     Strength 4: its attacks deal 4 more damage per hit for the rest of the fight.
+     Vulnerable 1: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 76/80  Block 0  Energy 3/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Rally (1 energy): Draw 2 cards; gain 1 energy
+  4. Strike (1 energy): Deal 6 to one enemy
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 8  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 7 --
+
+Enemies:
+  1. The Camel King  HP 71/120  Block 1  Statuses: Strength 4, Vulnerable 1
+     Intent: Gather Strength (+2 Strength)
+     Strength 4: its attacks deal 4 more damage per hit for the rest of the fight.
+     Vulnerable 1: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 76/80  Block 0  Energy 2/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Rally (1 energy): Draw 2 cards; gain 1 energy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Strike (1 energy): Deal 6 to one enemy
+Draw pile 8  Discard pile 1
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 7 --
+
+Enemies:
+  1. The Camel King  HP 71/120  Block 1  Statuses: Strength 4, Vulnerable 1
+     Intent: Gather Strength (+2 Strength)
+     Strength 4: its attacks deal 4 more damage per hit for the rest of the fight.
+     Vulnerable 1: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 76/80  Block 5  Energy 1/3
+
+Hand:
+  1. Rally (1 energy): Draw 2 cards; gain 1 energy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+Draw pile 8  Discard pile 2
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Rally.
+
+-- Turn 7 --
+
+Enemies:
+  1. The Camel King  HP 71/120  Block 1  Statuses: Strength 4, Vulnerable 1
+     Intent: Gather Strength (+2 Strength)
+     Strength 4: its attacks deal 4 more damage per hit for the rest of the fight.
+     Vulnerable 1: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 76/80  Block 5  Energy 1/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Defend (1 energy): Gain 5 block
+  4. Defend (1 energy): Gain 5 block
+Draw pile 6  Discard pile 3
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 7 --
+
+Enemies:
+  1. The Camel King  HP 63/120  Block 0  Statuses: Strength 4, Vulnerable 1
+     Intent: Gather Strength (+2 Strength)
+     Strength 4: its attacks deal 4 more damage per hit for the rest of the fight.
+     Vulnerable 1: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 76/80  Block 5  Energy 0/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Defend (1 energy): Gain 5 block
+Draw pile 6  Discard pile 4
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  The Camel King: Gather Strength (+2 Strength)
+You lost no HP.
+
+============================================================
+  TURN 8
+============================================================
+
+Enemies:
+  1. The Camel King  HP 63/120  Block 0  Statuses: Strength 6
+     Intent: Attack 8
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+
+You  HP 76/80  Block 0  Energy 3/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+  3. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  4. Iron Wall (2 energy): Gain 12 block
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 1  Discard pile 7
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 8 --
+
+Enemies:
+  1. The Camel King  HP 57/120  Block 0  Statuses: Strength 6
+     Intent: Attack 8
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+
+You  HP 76/80  Block 0  Energy 2/3
+
+Hand:
+  1. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+  2. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  3. Iron Wall (2 energy): Gain 12 block
+  4. Strike (1 energy): Deal 6 to one enemy
+Draw pile 1  Discard pile 8
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Cactus Juice.
+
+-- Turn 8 --
+
+Enemies:
+  1. The Camel King  HP 57/120  Block 0  Statuses: Strength 6
+     Intent: Attack 8
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+
+You  HP 76/80  Block 0  Energy 3/3
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Iron Wall (2 energy): Gain 12 block
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Defend (1 energy): Gain 5 block
+Draw pile 0  Discard pile 9
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Bash.
+
+-- Turn 8 --
+
+Enemies:
+  1. The Camel King  HP 49/120  Block 0  Statuses: Strength 6, Vulnerable 2
+     Intent: Attack 8
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+     Vulnerable 2: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 76/80  Block 0  Energy 1/3
+
+Hand:
+  1. Iron Wall (2 energy): Gain 12 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Defend (1 energy): Gain 5 block
+Draw pile 0  Discard pile 10
+
+Type play <card> [enemy], end, or help.
+
+> play 2 1
+You play Strike.
+
+-- Turn 8 --
+
+Enemies:
+  1. The Camel King  HP 40/120  Block 0  Statuses: Strength 6, Vulnerable 2
+     Intent: Attack 8
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+     Vulnerable 2: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 76/80  Block 0  Energy 0/3
+
+Hand:
+  1. Iron Wall (2 energy): Gain 12 block
+  2. Defend (1 energy): Gain 5 block
+Draw pile 0  Discard pile 11
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  The Camel King: Attack 8
+You lost 14 HP.
+
+============================================================
+  TURN 9
+============================================================
+
+Enemies:
+  1. The Camel King  HP 40/120  Block 0  Statuses: Strength 6, Vulnerable 1
+     Intent: Sandstorm: Weak 2, Vulnerable 2
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+     Vulnerable 1: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 62/80  Block 0  Energy 3/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Iron Wall (2 energy): Gain 12 block
+  3. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  4. Strike (1 energy): Deal 6 to one enemy
+  5. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+Draw pile 8  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 9 --
+
+Enemies:
+  1. The Camel King  HP 40/120  Block 0  Statuses: Strength 6, Vulnerable 1
+     Intent: Sandstorm: Weak 2, Vulnerable 2
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+     Vulnerable 1: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 62/80  Block 5  Energy 2/3
+
+Hand:
+  1. Iron Wall (2 energy): Gain 12 block
+  2. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+Draw pile 8  Discard pile 1
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Iron Wall.
+
+-- Turn 9 --
+
+Enemies:
+  1. The Camel King  HP 40/120  Block 0  Statuses: Strength 6, Vulnerable 1
+     Intent: Sandstorm: Weak 2, Vulnerable 2
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+     Vulnerable 1: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 62/80  Block 17  Energy 0/3
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+Draw pile 8  Discard pile 2
+
+Type play <card> [enemy], end, or help.
+
+> play 3
+You play Cactus Juice.
+
+-- Turn 9 --
+
+Enemies:
+  1. The Camel King  HP 40/120  Block 0  Statuses: Strength 6, Vulnerable 1
+     Intent: Sandstorm: Weak 2, Vulnerable 2
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+     Vulnerable 1: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 62/80  Block 17  Energy 1/3
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Rally (1 energy): Draw 2 cards; gain 1 energy
+Draw pile 7  Discard pile 3
+
+Type play <card> [enemy], end, or help.
+
+> play 2 1
+You play Strike.
+
+-- Turn 9 --
+
+Enemies:
+  1. The Camel King  HP 31/120  Block 0  Statuses: Strength 6, Vulnerable 1
+     Intent: Sandstorm: Weak 2, Vulnerable 2
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+     Vulnerable 1: it takes 50% more damage from attacks. Drops by 1 at the end of its turn.
+
+You  HP 62/80  Block 17  Energy 0/3
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Rally (1 energy): Draw 2 cards; gain 1 energy
+Draw pile 7  Discard pile 4
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  The Camel King: Sandstorm: Weak 2, Vulnerable 2
+You lost no HP.
+
+============================================================
+  TURN 10
+============================================================
+
+Enemies:
+  1. The Camel King  HP 31/120  Block 0  Statuses: Strength 6
+     Intent: Enraged Stomp 16
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+
+You  HP 62/80  Block 0  Energy 3/3  Statuses: Weak 2, Vulnerable 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+  Vulnerable 2: you take 50% more damage from attacks. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Defend (1 energy): Gain 5 block
+  5. Defend (1 energy): Gain 5 block
+Draw pile 2  Discard pile 6
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 10 --
+
+Enemies:
+  1. The Camel King  HP 27/120  Block 0  Statuses: Strength 6
+     Intent: Enraged Stomp 16
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+
+You  HP 62/80  Block 0  Energy 2/3  Statuses: Weak 2, Vulnerable 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+  Vulnerable 2: you take 50% more damage from attacks. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Defend (1 energy): Gain 5 block
+  4. Defend (1 energy): Gain 5 block
+Draw pile 2  Discard pile 7
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 10 --
+
+Enemies:
+  1. The Camel King  HP 27/120  Block 0  Statuses: Strength 6
+     Intent: Enraged Stomp 16
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+
+You  HP 62/80  Block 5  Energy 1/3  Statuses: Weak 2, Vulnerable 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+  Vulnerable 2: you take 50% more damage from attacks. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Defend (1 energy): Gain 5 block
+Draw pile 2  Discard pile 8
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 10 --
+
+Enemies:
+  1. The Camel King  HP 23/120  Block 0  Statuses: Strength 6
+     Intent: Enraged Stomp 16
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+
+You  HP 62/80  Block 5  Energy 0/3  Statuses: Weak 2, Vulnerable 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+  Vulnerable 2: you take 50% more damage from attacks. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Defend (1 energy): Gain 5 block
+Draw pile 2  Discard pile 9
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  The Camel King: Enraged Stomp 16
+You lost 28 HP.
+
+============================================================
+  TURN 11
+============================================================
+
+Enemies:
+  1. The Camel King  HP 23/120  Block 0  Statuses: Strength 6
+     Intent: Spit: Attack 6, Poison 3
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+
+You  HP 34/80  Block 0  Energy 3/3  Statuses: Weak 1, Vulnerable 1
+  Weak 1: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+  Vulnerable 1: you take 50% more damage from attacks. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Iron Wall (2 energy): Gain 12 block
+  4. Strike (1 energy): Deal 6 to one enemy
+  5. Rally (1 energy): Draw 2 cards; gain 1 energy
+Draw pile 8  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 11 --
+
+Enemies:
+  1. The Camel King  HP 19/120  Block 0  Statuses: Strength 6
+     Intent: Spit: Attack 6, Poison 3
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+
+You  HP 34/80  Block 0  Energy 2/3  Statuses: Weak 1, Vulnerable 1
+  Weak 1: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+  Vulnerable 1: you take 50% more damage from attacks. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Iron Wall (2 energy): Gain 12 block
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Rally (1 energy): Draw 2 cards; gain 1 energy
+Draw pile 8  Discard pile 1
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 11 --
+
+Enemies:
+  1. The Camel King  HP 15/120  Block 0  Statuses: Strength 6
+     Intent: Spit: Attack 6, Poison 3
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+
+You  HP 34/80  Block 0  Energy 1/3  Statuses: Weak 1, Vulnerable 1
+  Weak 1: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+  Vulnerable 1: you take 50% more damage from attacks. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Iron Wall (2 energy): Gain 12 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Rally (1 energy): Draw 2 cards; gain 1 energy
+Draw pile 8  Discard pile 2
+
+Type play <card> [enemy], end, or help.
+
+> play 2 1
+You play Strike.
+
+-- Turn 11 --
+
+Enemies:
+  1. The Camel King  HP 11/120  Block 0  Statuses: Strength 6
+     Intent: Spit: Attack 6, Poison 3
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+
+You  HP 34/80  Block 0  Energy 0/3  Statuses: Weak 1, Vulnerable 1
+  Weak 1: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+  Vulnerable 1: you take 50% more damage from attacks. Drops by 1 at the end of your turn.
+
+Hand:
+  1. Iron Wall (2 energy): Gain 12 block
+  2. Rally (1 energy): Draw 2 cards; gain 1 energy
+Draw pile 8  Discard pile 3
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  The Camel King: Spit: Attack 6, Poison 3
+You lost 12 HP.
+
+============================================================
+  TURN 12
+============================================================
+
+Enemies:
+  1. The Camel King  HP 11/120  Block 0  Statuses: Strength 6
+     Intent: Sandstorm: Weak 2, Vulnerable 2
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+
+You  HP 22/80  Block 0  Energy 3/3  Statuses: Poison 3
+  Poison 3: you lose 3 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Defend (1 energy): Gain 5 block
+  4. Defend (1 energy): Gain 5 block
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 3  Discard pile 5
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 12 --
+
+Enemies:
+  1. The Camel King  HP 11/120  Block 0  Statuses: Strength 6
+     Intent: Sandstorm: Weak 2, Vulnerable 2
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+
+You  HP 22/80  Block 5  Energy 2/3  Statuses: Poison 3
+  Poison 3: you lose 3 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Defend (1 energy): Gain 5 block
+  4. Strike (1 energy): Deal 6 to one enemy
+Draw pile 3  Discard pile 6
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Strike.
+
+-- Turn 12 --
+
+Enemies:
+  1. The Camel King  HP 5/120  Block 0  Statuses: Strength 6
+     Intent: Sandstorm: Weak 2, Vulnerable 2
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+
+You  HP 22/80  Block 5  Energy 1/3  Statuses: Poison 3
+  Poison 3: you lose 3 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Defend (1 energy): Gain 5 block
+  3. Strike (1 energy): Deal 6 to one enemy
+Draw pile 3  Discard pile 7
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 12 --
+
+Enemies:
+  1. The Camel King  HP 5/120  Block 0  Statuses: Strength 6
+     Intent: Sandstorm: Weak 2, Vulnerable 2
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+
+You  HP 22/80  Block 10  Energy 0/3  Statuses: Poison 3
+  Poison 3: you lose 3 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+Draw pile 3  Discard pile 8
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  The Camel King: Sandstorm: Weak 2, Vulnerable 2
+You lost 3 HP.
+
+============================================================
+  TURN 13
+============================================================
+
+Enemies:
+  1. The Camel King  HP 5/120  Block 0  Statuses: Strength 6
+     Intent: Enraged Stomp 16
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+
+You  HP 19/80  Block 0  Energy 3/3  Statuses: Weak 2, Vulnerable 2, Poison 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+  Vulnerable 2: you take 50% more damage from attacks. Drops by 1 at the end of your turn.
+  Poison 2: you lose 2 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  3. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+  4. Strike (1 energy): Deal 6 to one enemy
+  5. Defend (1 energy): Gain 5 block
+Draw pile 8  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> play 1
+You play Defend.
+
+-- Turn 13 --
+
+Enemies:
+  1. The Camel King  HP 5/120  Block 0  Statuses: Strength 6
+     Intent: Enraged Stomp 16
+     Strength 6: its attacks deal 6 more damage per hit for the rest of the fight.
+
+You  HP 19/80  Block 5  Energy 2/3  Statuses: Weak 2, Vulnerable 2, Poison 2
+  Weak 2: your attacks deal 25% less damage. Drops by 1 at the end of your turn.
+  Vulnerable 2: you take 50% more damage from attacks. Drops by 1 at the end of your turn.
+  Poison 2: you lose 2 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Cactus Juice (0 energy): Gain 1 energy; draw 1 card
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Defend (1 energy): Gain 5 block
+Draw pile 8  Discard pile 1
+
+Type play <card> [enemy], end, or help.
+
+> play 1 1
+You play Bash.
+
+Victory! You have 19 HP left and earned 50 gold.
+
+You defeated the boss and won the run!
+Final: HP 19/80  Gold 74  Deck 13 cards
+
+Type new to start another run, or quit.
+
+> load slay_save.json
+Could not load slay_save.json: file not found.
+
+> quit
+Goodbye.
+
+========================================================================
+Run 2
+========================================================================
+SLAY THE CAML
+A terminal deck-builder. Read the enemy's intent, play your cards, grow your deck.
+
+Type new to start a run (or new <seed> to replay one), help for commands, or quit to leave.
+Your run is saved to slay_save.json each time you reach the map or a reward, and a new run replaces that save. Type load slay_save.json to continue a saved run.
+
+> new 3
+Starting a new run (seed 3).
+
+== Map ==
+HP 80/80  Gold 0  Deck 10 cards
+
+  Row 1: Fight: Sand Viper | Fight: Mirage Wisp
+  Row 2: Fight: Dune Guard | Fight: Mirage Wisp | Fight: Training Slime
+  Row 3: Fight: Sand Viper | Elite: Oasis Warden
+  Row 4: Rest
+  Row 5: Boss: The Camel King
+
+Where to next?
+  1. Fight: Sand Viper (row 1)
+  2. Fight: Mirage Wisp (row 1)
+Type choose <n>.
+
+> choose 1
+Sand Viper blocks your path!
+
+============================================================
+  TURN 1
+============================================================
+
+Enemies:
+  1. Sand Viper  HP 38/38  Block 0
+     Intent: Coil: Defend 6
+
+You  HP 80/80  Block 0  Energy 3/3
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Defend (1 energy): Gain 5 block
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 5  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Sand Viper: Coil: Defend 6
+You lost no HP.
+
+============================================================
+  TURN 2
+============================================================
+
+Enemies:
+  1. Sand Viper  HP 38/38  Block 6
+     Intent: Bite: Attack 7
+
+You  HP 80/80  Block 0  Energy 3/3
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Defend (1 energy): Gain 5 block
+  4. Strike (1 energy): Deal 6 to one enemy
+  5. Defend (1 energy): Gain 5 block
+Draw pile 0  Discard pile 5
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Sand Viper: Bite: Attack 7
+You lost 7 HP.
+
+============================================================
+  TURN 3
+============================================================
+
+Enemies:
+  1. Sand Viper  HP 38/38  Block 0
+     Intent: Venom Bite: Attack 3, Poison 3
+
+You  HP 73/80  Block 0  Energy 3/3
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  3. Defend (1 energy): Gain 5 block
+  4. Defend (1 energy): Gain 5 block
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 5  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Sand Viper: Venom Bite: Attack 3, Poison 3
+You lost 3 HP.
+
+============================================================
+  TURN 4
+============================================================
+
+Enemies:
+  1. Sand Viper  HP 38/38  Block 0
+     Intent: Venom Bite: Attack 3, Poison 3
+
+You  HP 70/80  Block 0  Energy 3/3  Statuses: Poison 3
+  Poison 3: you lose 3 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Strike (1 energy): Deal 6 to one enemy
+  5. Defend (1 energy): Gain 5 block
+Draw pile 0  Discard pile 5
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Sand Viper: Venom Bite: Attack 3, Poison 3
+You lost 6 HP.
+
+============================================================
+  TURN 5
+============================================================
+
+Enemies:
+  1. Sand Viper  HP 38/38  Block 0
+     Intent: Venom Bite: Attack 3, Poison 3
+
+You  HP 64/80  Block 0  Energy 3/3  Statuses: Poison 5
+  Poison 5: you lose 5 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Defend (1 energy): Gain 5 block
+  4. Defend (1 energy): Gain 5 block
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 5  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Sand Viper: Venom Bite: Attack 3, Poison 3
+You lost 8 HP.
+
+============================================================
+  TURN 6
+============================================================
+
+Enemies:
+  1. Sand Viper  HP 38/38  Block 0
+     Intent: Venom Bite: Attack 3, Poison 3
+
+You  HP 56/80  Block 0  Energy 3/3  Statuses: Poison 7
+  Poison 7: you lose 7 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Defend (1 energy): Gain 5 block
+  5. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+Draw pile 0  Discard pile 5
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Sand Viper: Venom Bite: Attack 3, Poison 3
+You lost 10 HP.
+
+============================================================
+  TURN 7
+============================================================
+
+Enemies:
+  1. Sand Viper  HP 38/38  Block 0
+     Intent: Venom Bite: Attack 3, Poison 3
+
+You  HP 46/80  Block 0  Energy 3/3  Statuses: Poison 9
+  Poison 9: you lose 9 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  2. Defend (1 energy): Gain 5 block
+  3. Defend (1 energy): Gain 5 block
+  4. Defend (1 energy): Gain 5 block
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 5  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Sand Viper: Venom Bite: Attack 3, Poison 3
+You lost 12 HP.
+
+============================================================
+  TURN 8
+============================================================
+
+Enemies:
+  1. Sand Viper  HP 38/38  Block 0
+     Intent: Coil: Defend 6
+
+You  HP 34/80  Block 0  Energy 3/3  Statuses: Poison 11
+  Poison 11: you lose 11 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Strike (1 energy): Deal 6 to one enemy
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Defend (1 energy): Gain 5 block
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 0  Discard pile 5
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Sand Viper: Coil: Defend 6
+You lost 11 HP.
+
+============================================================
+  TURN 9
+============================================================
+
+Enemies:
+  1. Sand Viper  HP 38/38  Block 6
+     Intent: Coil: Defend 6
+
+You  HP 23/80  Block 0  Energy 3/3  Statuses: Poison 10
+  Poison 10: you lose 10 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Strike (1 energy): Deal 6 to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Defend (1 energy): Gain 5 block
+  5. Strike (1 energy): Deal 6 to one enemy
+Draw pile 5  Discard pile 0
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Sand Viper: Coil: Defend 6
+You lost 10 HP.
+
+============================================================
+  TURN 10
+============================================================
+
+Enemies:
+  1. Sand Viper  HP 38/38  Block 6
+     Intent: Bite: Attack 7
+
+You  HP 13/80  Block 0  Energy 3/3  Statuses: Poison 9
+  Poison 9: you lose 9 HP at the end of your turn, ignoring block. Then Poison drops by 1.
+
+Hand:
+  1. Defend (1 energy): Gain 5 block
+  2. Bash (2 energy): Deal 8; apply 2 Vulnerable to one enemy
+  3. Strike (1 energy): Deal 6 to one enemy
+  4. Strike (1 energy): Deal 6 to one enemy
+  5. Defend (1 energy): Gain 5 block
+Draw pile 0  Discard pile 5
+
+Type play <card> [enemy], end, or help.
+
+> end
+Enemy turn:
+  Sand Viper: Bite: Attack 7
+You lost 13 HP.
+
+Defeat. You have fallen.
+
+Your run is over.
+Final: HP 0/80  Gold 0  Deck 10 cards
+
+Type new to start another run, or quit.
+
+> load slay_save.json
+Could not load slay_save.json: file not found.
+
+> quit
+Goodbye.
