@@ -420,10 +420,22 @@ Combat test and the PR #8 description.
     19/46 is 41.3% (does not); 37/75 HP is below 50% and 38/75 is not.
   - `dune test`: all suites pass, and a test checks that the real `data/`
     passes `Validate` with no warnings.
-  - Balance pass with Nick's full-run simulation: **not done yet**.
-    [Fill in Monday: win rate and average HP over 200 seeds, my two manual
-    runs, and any HP/damage numbers I changed and why.]
-  - Review of Nick's full-run simulation PR as his backup: **not done yet**.
-    [Fill in Monday: the PR number, and whether it follows the turn order in
-    `sigs.ml` and only plays legal commands.]
+  - **Balance pass:** numbers from Nick's full-run simulation
+    (`test/full_run_test.ml`, greedy bot, seeds 1 to 200), run by Claude Code
+    on the final master. Entering the first reachable node (never the elite):
+    100% reach the boss and 76.0% beat it, with 26.0 HP left on average after
+    a win. Entering the last reachable node (through the elite): 69.5% reach
+    the boss and 20.5% beat it; the elite ends 61 runs and the boss 98. The
+    bot plays the first card it can afford, so a person should do better. The
+    boss is beatable and not trivial, and the elite is a real risk, which is
+    what an optional harder fight should be. I changed no numbers: the
+    results did not call for it, and the 16:00 code freeze had passed. My
+    two manual runs: not done.
+  - **Backup review of Nick's simulation (PR #35):** done after it merged,
+    with Claude Code. It drives the real `Combat.Make (Status) (Enemy_ai)`,
+    so the turn order is Combat's, which `test/combat_test.ml` checks against
+    `sigs.ml`. The bot only plays cards it can afford, gives enemy 1 only to
+    cards that need a target, and the test fails on any rejected play or
+    `end`, so every command it plays is legal. It also checks energy and hand
+    size after each play. I found no problems.
 - **Other sources:** none.
